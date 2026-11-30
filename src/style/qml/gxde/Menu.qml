@@ -40,8 +40,10 @@ T.Menu {
 
   leftPadding: windowMargin
   rightPadding: windowMargin
-  topPadding: 4 + windowMargin
-  bottomPadding: 4 + windowMargin
+  // The first and the last item start below the rounded corners, which
+  // their square highlight would stick out of.
+  topPadding: Math.max(4, radius) + windowMargin
+  bottomPadding: Math.max(4, radius) + windowMargin
   margins: 0
   overlap: 0
   popupType: T.Popup.Window

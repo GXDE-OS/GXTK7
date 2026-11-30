@@ -16,6 +16,8 @@
  */
 
 import QtCore
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Templates as T
 import QtQuick.Controls.Gxde
@@ -102,6 +104,46 @@ T.Control {
     model: control.model
     ScrollBar.vertical: ScrollBar { }
 
+    currentIndex: control.model.findIndex(entry => control.sameUrl(entry.url, control.currentUrl))
+    // One mark for the list, which slides from entry to entry.
+    highlightFollowsCurrentItem: false
+    highlight: Item {
+      id: mark
+
+      // Whether it shows at an entry already, to slide from there rather
+      // than from the top.  The list makes it anew after no entry is checked.
+      property bool placed: false
+
+      // The row of the checked entry, under the separator before it.
+      y: list.currentItem ? list.currentItem.y + list.currentItem.height - height : 0
+      width: list.width
+      height: 30
+      visible: list.currentItem !== null
+      Component.onCompleted: placed = true
+
+      Behavior on y {
+        enabled: mark.placed
+
+        NumberAnimation {
+          duration: 200
+          easing.type: Easing.OutCubic
+        }
+      }
+
+      Rectangle {
+        anchors.fill: parent
+        color: control.checkedBackground
+      }
+
+      // The checked mark on the right edge.
+      Rectangle {
+        anchors.right: parent.right
+        width: 3
+        height: parent.height
+        color: control.checkedColor
+      }
+    }
+
     delegate: Item {
       id: entryItem
 
@@ -142,9 +184,11 @@ T.Control {
         width: parent.width
         height: 30
 
+        // The checked entry is under the mark of the list.
         Rectangle {
           anchors.fill: parent
-          color: entryItem.active ? control.checkedBackground
+          color: entryItem.checked ? "transparent"
+               : entryItem.pressed ? control.checkedBackground
                : entryItem.hovered ? control.hoverColor
                : "transparent"
         }
@@ -177,6 +221,12 @@ T.Control {
           text: entryItem.entry.text ?? ""
           elide: Text.ElideRight
           color: entryItem.active ? control.checkedColor : control.textColor
+
+          Behavior on color {
+            ColorAnimation {
+              duration: 150
+            }
+          }
         }
 
         MouseArea {
@@ -216,15 +266,6 @@ T.Control {
             hoverEnabled: true
             onClicked: control.ejectRequested(entryItem.entry)
           }
-        }
-
-        // The checked mark on the right edge.
-        Rectangle {
-          anchors.right: parent.right
-          width: 3
-          height: parent.height
-          visible: entryItem.checked
-          color: control.checkedColor
         }
       }
     }

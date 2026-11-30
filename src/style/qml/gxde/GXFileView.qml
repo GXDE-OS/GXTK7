@@ -656,9 +656,19 @@ FocusScope {
       cellHeight: itemHeight + 10
       model: fsModel
       clip: true
-      boundsBehavior: Flickable.StopAtBounds
+      // The wheel takes it a little past its ends, and it bounces back.
+      boundsBehavior: Flickable.DragAndOvershootBounds
+      onMovementStarted: gridScroll.stop()
       keyNavigationEnabled: false
       ScrollBar.vertical: ScrollBar { }
+
+      // A notch scrolls a set distance, in a short animation, as in DFM,
+      // instead of the flick of a Flickable.  Past the ends it bounces.
+      WheelScroller {
+        id: gridScroll
+
+        view: grid
+      }
 
       delegate: IconDelegate { }
 
@@ -929,9 +939,16 @@ FocusScope {
         width: parent.width
         model: fsModel
         clip: true
-        boundsBehavior: Flickable.StopAtBounds
+        boundsBehavior: Flickable.DragAndOvershootBounds
+        onMovementStarted: listScroll.stop()
         keyNavigationEnabled: false
         ScrollBar.vertical: ScrollBar { }
+
+        WheelScroller {
+          id: listScroll
+
+          view: list
+        }
 
         delegate: ListDelegate { }
 
@@ -976,8 +993,15 @@ FocusScope {
       anchors.rightMargin: 1
       model: columnModel
       clip: true
-      boundsBehavior: Flickable.StopAtBounds
+      boundsBehavior: Flickable.DragAndOvershootBounds
+      onMovementStarted: rowsScroll.stop()
       ScrollBar.vertical: ScrollBar { }
+
+      WheelScroller {
+        id: rowsScroll
+
+        view: rows
+      }
 
       delegate: Item {
         id: extendRow

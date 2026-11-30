@@ -20,80 +20,83 @@ import QtQuick
 import QtQuick.Controls.Gxde
 import QtQuick.Layouts
 
-ApplicationWindow {
+GXMainWindow {
   id: window
-  width: 960
-  height: 700
-  minimumWidth: 800
-  minimumHeight: 600
+
+  // A 960x700 frame, and the room around it for the shadow.
+  width: 1016
+  height: 756
+  minimumWidth: 800 + frameMarginLeft + frameMarginRight
+  minimumHeight: 600 + frameMarginTop + frameMarginBottom
   visible: true
   title: qsTr("GXDE Qt Quick Style Gallery")
 
-  header: ToolBar {
-    RowLayout {
-      anchors.fill: parent
-      spacing: 10
-
-      Label {
-        text: qsTr("GXDE Controls Gallery")
-        font.weight: Font.Medium
+  titlebar.iconName: "preferences-desktop-theme"
+  // Its own items come first; the window adds the background, "About" and
+  // "Quit" after them.
+  titlebar.menu: Menu {
+    MenuItem {
+      text: qsTr("Show Tooltips")
+      checkable: true
+      checked: true
+    }
+    MenuItem {
+      text: qsTr("Compact Layout")
+      checkable: true
+    }
+    MenuSeparator { }
+    Menu {
+      title: qsTr("Scheme")
+      MenuItem {
+        text: qsTr("Light")
+        onTriggered: GxdeTheme.isDark = false
       }
-
-      Item { Layout.fillWidth: true }
-
-      Label {
-        text: qsTr("Dark Mode")
-      }
-
-      Switch {
-        checked: GxdeTheme.isDark
-        onToggled: GxdeTheme.isDark = checked
-      }
-
-      ToolButton {
-        text: qsTr("Menu")
-        onClicked: optionsMenu.popup()
-
-        Menu {
-          id: optionsMenu
-          MenuItem {
-            text: qsTr("Show Tooltips")
-            checkable: true
-            checked: true
-          }
-          MenuItem {
-            text: qsTr("Compact Layout")
-            checkable: true
-          }
-          MenuSeparator { }
-          Menu {
-            title: qsTr("Scheme")
-            MenuItem {
-              text: qsTr("Light")
-              onTriggered: GxdeTheme.isDark = false
-            }
-            MenuItem {
-              text: qsTr("Dark")
-              onTriggered: GxdeTheme.isDark = true
-            }
-          }
-          MenuItem {
-            text: qsTr("Unavailable")
-            enabled: false
-          }
-          MenuSeparator { }
-          MenuItem {
-            text: qsTr("Settings")
-            onTriggered: settingsDialog.open()
-          }
-          MenuItem {
-            text: qsTr("About")
-            onTriggered: testDialog.open()
-          }
-        }
+      MenuItem {
+        text: qsTr("Dark")
+        onTriggered: GxdeTheme.isDark = true
       }
     }
+    MenuItem {
+      text: qsTr("Unavailable")
+      enabled: false
+    }
+    MenuSeparator { }
+    MenuItem {
+      text: qsTr("Settings")
+      onTriggered: settingsDialog.open()
+    }
   }
+  // A custom item takes the place of the icon and the title, as in DTK2, so
+  // it brings them along.
+  titlebar.customAlignment: Qt.AlignVCenter
+  titlebar.customItem: RowLayout {
+    spacing: 8
+
+    GXThemeIcon {
+      Layout.leftMargin: 4
+      Layout.preferredWidth: 24
+      Layout.preferredHeight: 24
+      name: window.titlebar.iconName
+    }
+
+    Label {
+      Layout.fillWidth: true
+      text: window.title
+      elide: Text.ElideRight
+      horizontalAlignment: Text.AlignHCenter
+    }
+
+    Label {
+      text: qsTr("Dark Mode")
+    }
+
+    Switch {
+      checked: GxdeTheme.isDark
+      onToggled: GxdeTheme.isDark = checked
+    }
+  }
+
+  aboutDialog.description: qsTr("The controls of the GXDE Qt Quick style, after DTK2.")
 
   TabBar {
     id: galleryTabs
