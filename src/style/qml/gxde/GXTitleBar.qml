@@ -127,6 +127,10 @@ T.Control {
     menu.addItem(backgroundItemComponent.createObject(menu.contentItem))
     for (const kind of ["help", "about", "quit"])
       menu.addItem(menuItemComponent.createObject(menu.contentItem, { kind: kind }))
+    // Lays them out now, so that the menu opens as high as all its items: a
+    // popup window resized once shown keeps a stale shadow before Qt 6.11.1.
+    if (menu.contentItem.forceLayout)
+      menu.contentItem.forceLayout()
   }
 
   function rebuildCustomArea() {

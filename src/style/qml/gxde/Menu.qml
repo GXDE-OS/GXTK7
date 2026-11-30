@@ -25,18 +25,21 @@ T.Menu {
   id: control
 
   readonly property bool wayland: Qt.platform.pluginName.startsWith("wayland")
-  readonly property int radius: wayland ? 8 : 4
-  readonly property int shadowMargin: wayland ? 18 : 20
+  // The same on X11 as on Wayland.
+  readonly property int radius: 8
+  readonly property int shadowMargin: 18
   // Qt does not grow popup windows by negative insets on Wayland, which
   // would clip the shadow.  There the shadow room is padding inside the
   // window instead, and the window moves back by it.
   readonly property int windowMargin: wayland ? shadowMargin : 0
   property bool blurBehind: false
 
-  implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
-                          contentWidth + leftPadding + rightPadding)
-  implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
-                           contentHeight + topPadding + bottomPadding)
+  // Whole pixels: before Qt 6.11.1 a popup window truncates its size, and
+  // the widest item would lose the fraction and be elided.
+  implicitWidth: Math.ceil(Math.max(implicitBackgroundWidth + leftInset + rightInset,
+                                    contentWidth + leftPadding + rightPadding))
+  implicitHeight: Math.ceil(Math.max(implicitBackgroundHeight + topInset + bottomInset,
+                                     contentHeight + topPadding + bottomPadding))
 
   leftPadding: windowMargin
   rightPadding: windowMargin
@@ -63,7 +66,29 @@ T.Menu {
                                   radius)
   }
 
-  onOpened: Qt.callLater(updateBlur)
+  // Before Qt 6.11.1, a popup window that follows the menu's implicit size,
+  // as when items are added, takes that size without the negative insets: the
+  // menu shrinks by the shadow room, and its last items are cut off.  This
+  // grows the window back, after Qt resized it.
+  function fitWindow() {
+    const window = background.Window.window
+    if (!opened || !window || (parent && window === parent.Window.window))
+      return
+
+    const insetsWidth = -Math.min(0, leftInset) - Math.min(0, rightInset)
+    const insetsHeight = -Math.min(0, topInset) - Math.min(0, bottomInset)
+    if (insetsHeight > 0 && Math.abs(window.height - implicitHeight) < 1)
+      window.height = Math.ceil(implicitHeight + insetsHeight)
+    if (insetsWidth > 0 && Math.abs(window.width - implicitWidth) < 1)
+      window.width = Math.ceil(implicitWidth + insetsWidth)
+  }
+
+  onOpened: {
+    Qt.callLater(fitWindow)
+    Qt.callLater(updateBlur)
+  }
+  onImplicitWidthChanged: Qt.callLater(fitWindow)
+  onImplicitHeightChanged: Qt.callLater(fitWindow)
   onWidthChanged: Qt.callLater(updateBlur)
   onHeightChanged: Qt.callLater(updateBlur)
 
@@ -118,10 +143,10 @@ T.Menu {
         y: panel.y
         width: panel.width
         height: panel.height
-        offset.y: control.wayland ? 3 : 4
+        offset.y: 3
         radius: control.radius
-        blur: control.wayland ? 14 : 15
-        color: control.wayland ? Qt.rgba(0, 0, 0, 0.18) : Qt.rgba(0, 0, 0, 100 / 255)
+        blur: 14
+        color: Qt.rgba(0, 0, 0, 0.18)
       }
     }
 
@@ -156,10 +181,10 @@ T.Menu {
       anchors.fill: parent
       anchors.margins: control.shadowMargin
       radius: control.radius
-      color: control.blurBehind ? Qt.alpha(GxdePalette.menuBackground, control.wayland ? 0.45 : 0.6)
+      color: control.blurBehind ? Qt.alpha(GxdePalette.menuBackground, 0.45)
                                 : GxdePalette.menuBackground
       border.width: 1
-      border.color: control.wayland ? Qt.rgba(0, 0, 0, 20 / 255) : GxdePalette.menuBorder
+      border.color: Qt.rgba(0, 0, 0, 20 / 255)
     }
   }
 
