@@ -27,10 +27,14 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+# The dialogs set their window geometry on Wayland through the private Qt
+# GUI interface, as QWindowKit uses it too.
+set(QT_NO_PRIVATE_MODULE_WARNING ON)
 find_package(Qt6 REQUIRED COMPONENTS
   Core
   DBus
   Gui
+  GuiPrivate
   Qml
   Quick
   QuickControls2
@@ -102,6 +106,7 @@ target_link_libraries(gxde_style_plugin
     Qt6::QuickControls2
   PRIVATE
     Qt6::DBus
+    Qt6::GuiPrivate
     GxdeBernese::Qt6
     QWindowKit::Quick
 )
@@ -119,7 +124,9 @@ set(GXDE_STYLE_QML_FILES
   ${GXDE_STYLE_QML_DIR}/DialogButtonBox.qml
   ${GXDE_STYLE_QML_DIR}/Frame.qml
   ${GXDE_STYLE_QML_DIR}/GXAboutDialog.qml
+  ${GXDE_STYLE_QML_DIR}/GXAbstractDialog.qml
   ${GXDE_STYLE_QML_DIR}/GXCrumbBar.qml
+  ${GXDE_STYLE_QML_DIR}/GXDialog.qml
   ${GXDE_STYLE_QML_DIR}/GXFileToolBar.qml
   ${GXDE_STYLE_QML_DIR}/GXFileView.qml
   ${GXDE_STYLE_QML_DIR}/GroupBox.qml
@@ -153,6 +160,7 @@ set(GXDE_STYLE_QML_FILES
   ${GXDE_STYLE_QML_DIR}/ToolButton.qml
   ${GXDE_STYLE_QML_DIR}/ToolTip.qml
   ${GXDE_STYLE_QML_DIR}/impl/ButtonPanel.qml
+  ${GXDE_STYLE_QML_DIR}/impl/DialogCloseButton.qml
   ${GXDE_STYLE_QML_DIR}/impl/EditFrame.qml
   ${GXDE_STYLE_QML_DIR}/impl/ModuleListDelegate.qml
   ${GXDE_STYLE_QML_DIR}/impl/ModuleTile.qml
@@ -185,6 +193,7 @@ set_source_files_properties(${GXDE_STYLE_QML_DIR}/GxdePalette.qml
 )
 set_source_files_properties(
   ${GXDE_STYLE_QML_DIR}/impl/ButtonPanel.qml
+  ${GXDE_STYLE_QML_DIR}/impl/DialogCloseButton.qml
   ${GXDE_STYLE_QML_DIR}/impl/EditFrame.qml
   ${GXDE_STYLE_QML_DIR}/impl/ModuleListDelegate.qml
   ${GXDE_STYLE_QML_DIR}/impl/ModuleTile.qml

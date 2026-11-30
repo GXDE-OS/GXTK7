@@ -71,17 +71,15 @@ Dialog {
   bottomPadding: 10
 
   header: Item {
-    implicitHeight: closeButton.implicitHeight
+    // As high as the title bar button it had, which the layout below was
+    // laid out from.
+    implicitHeight: 40
 
-    TitleBarButton {
-      id: closeButton
-
+    DialogCloseButton {
       anchors.right: parent.right
       anchors.rightMargin: 1
       anchors.top: parent.top
       anchors.topMargin: 1
-      name: "close"
-      hasDisabledPicture: false
       onClicked: control.close()
     }
   }

@@ -102,6 +102,7 @@ QtObject {
   readonly property color dialogActionBorder: dark ? Qt.rgba(1, 1, 1, 0.06) : Qt.rgba(0, 0, 0, 0.06)
   readonly property color dialogActionText: dark ? "#d0d0d0" : "#303030"
   readonly property color dialogRecommendText: dark ? "#4cc2ff" : "#0087ff"
+  readonly property color dialogWarningText: dark ? "#ff6b6b" : "#ff5a5a"
 
   readonly property color settingsTile: dark ? Qt.rgba(1, 1, 1, 0.06) : Qt.rgba(0, 0, 0, 0.04)
   readonly property color settingsTileHover: dark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(0, 0, 0, 0.08)

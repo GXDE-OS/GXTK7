@@ -631,19 +631,10 @@ ApplicationWindow {
     ]})
   }
 
-  Dialog {
+  GXDialog {
     id: testDialog
     title: qsTr("GXDE Style")
-    anchors.centerIn: parent
-    modal: true
-
-    Label {
-      width: parent.width
-      text: qsTr("Dialogs follow DDialog: a rounded panel and a full-width row of action buttons.")
-      wrapMode: Text.Wrap
-      color: GxdePalette.dialogMessage
-    }
-
+    text: qsTr("Dialogs follow DDialog: a rounded panel and a full-width row of action buttons.")
     standardButtons: Dialog.Cancel | Dialog.Ok
   }
 }

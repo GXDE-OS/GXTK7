@@ -35,7 +35,9 @@ T.DialogButtonBox {
   spacing: 0
   buttonLayout: T.DialogButtonBox.GnomeLayout
 
-  readonly property real cornerRadius: 8
+  // The radius of the bottom corners of the dialog, which the buttons at
+  // the ends keep to.
+  property real cornerRadius: 8
 
   delegate: T.Button {
     id: action
@@ -44,35 +46,39 @@ T.DialogButtonBox {
     readonly property bool last: ObjectModel.index === control.count - 1
     readonly property bool recommend: highlighted
                                       || T.DialogButtonBox.buttonRole === T.DialogButtonBox.AcceptRole
+    // Red, as DDialog's warning buttons: those that cancel or destroy.
+    readonly property bool warning: !recommend
+                                    && (T.DialogButtonBox.buttonRole === T.DialogButtonBox.RejectRole
+                                        || T.DialogButtonBox.buttonRole
+                                           === T.DialogButtonBox.DestructiveRole)
 
     width: control.count > 0 ? control.availableWidth / control.count : implicitWidth
     implicitWidth: Math.max(implicitBackgroundWidth, implicitContentWidth + leftPadding + rightPadding)
-    implicitHeight: 29
+    implicitHeight: 28
     leftPadding: 12
     rightPadding: 12
-    // Inside the border of the dialog, and right of the line between
-    // buttons, so that a highlight keeps to the rounded corners.
+    // Under the line above, and right of the line between buttons.  At the
+    // edges the highlight goes to the border of the dialog, which has its
+    // corners: a gap there would show the dialog in a line.
     topInset: 1
-    leftInset: 1
-    rightInset: last ? 1 : 0
-    bottomInset: 1
+    leftInset: first ? 0 : 1
 
     contentItem: IconLabel {
       text: action.text
       font.pixelSize: 13
-      font.weight: action.recommend ? Font.Medium : Font.Normal
+      font.weight: action.recommend || action.warning ? Font.Medium : Font.Normal
       color: action.down || action.hovered ? "#ffffff"
            : !action.enabled ? GxdePalette.textDisabled
            : action.recommend ? GxdePalette.dialogRecommendText
+           : action.warning ? GxdePalette.dialogWarningText
            : GxdePalette.dialogActionText
     }
 
     background: Rectangle {
       implicitWidth: 80
       visible: action.down || action.hovered
-      // The inner radius of the border.
-      bottomLeftRadius: action.first ? control.cornerRadius - 1 : 0
-      bottomRightRadius: action.last ? control.cornerRadius - 1 : 0
+      bottomLeftRadius: action.first ? control.cornerRadius : 0
+      bottomRightRadius: action.last ? control.cornerRadius : 0
       gradient: Gradient {
         GradientStop { position: 0; color: action.down ? "#0b8cff" : "#8ccfff" }
         GradientStop { position: 1; color: action.down ? "#0aa1ff" : "#4bb8ff" }
@@ -82,7 +88,7 @@ T.DialogButtonBox {
 
   contentItem: ListView {
     implicitWidth: contentWidth
-    implicitHeight: 29
+    implicitHeight: 28
     model: control.contentModel
     spacing: control.spacing
     orientation: ListView.Horizontal

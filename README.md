@@ -134,7 +134,7 @@ For more, please refer to the [widget gallery example](./examples/gallery/) and 
 - [X] To provide basic QtQuick style.
 
 - [X] `GXAboutDialog`
-- [ ] `GXAbstractDialog`
+- [X] `GXAbstractDialog`
 - [ ] `GXAnchorsBase`
 - [ ] `GXEnhancedWidget`
 - [ ] `GXAnchors`
@@ -166,7 +166,7 @@ For more, please refer to the [widget gallery example](./examples/gallery/) and 
 - [ ] `GXCommandLinkButton`
 - [ ] `GXCrumbTextFormat`
 - [ ] `GXCrumbEdit`
-- [ ] `GXDialog`
+- [X] `GXDialog`
 - [ ] `GXDocumentTabBar`
 - [ ] `GXExpandGroup`
 - [ ] `GXFileChooserEdit`

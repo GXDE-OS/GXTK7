@@ -103,6 +103,22 @@ class WindowEffects : public QObject {
   Q_INVOKABLE bool setWindowRadius(QWindow* window, int radius);  // NOLINT
 
   /**
+   * @brief Tells the Wayland compositor that the edges of the window are
+   * not part of it, such as the room for a shadow drawn by the window.
+   *
+   * The compositor then places, snaps, rounds and outlines the window by
+   * what is inside them.
+   * The window keeps its size, which has the margins in it.
+   *
+   * @note Call this after the window is shown.
+   * @param window The window, may be null.
+   * @return True when the margins were set; false off Wayland, or before
+   *         the window has a native window.
+   */
+  Q_INVOKABLE bool setWindowMargins(QWindow* window, int left, int top,  // NOLINT
+                                    int right, int bottom);
+
+  /**
    * @brief Moves a Wayland popup from where the compositor puts it.
    *
    * On Wayland, a menu opens at the bottom left of its parent item.  Popups

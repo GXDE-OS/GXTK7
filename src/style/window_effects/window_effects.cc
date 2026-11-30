@@ -18,6 +18,9 @@
 #include <bernese/window_effects.h>
 
 #include <QGuiApplication>
+#include <QMargins>
+#include <QRect>
+#include <QtGui/qpa/qplatformwindow_p.h>
 #include <QPoint>
 
 #include "src/style/window_effects/window_effects.h"
@@ -53,6 +56,35 @@ bool WindowEffects::setNoTitleBar(QWindow* window, bool no_title_bar) {  // NOLI
 
 bool WindowEffects::setWindowRadius(QWindow* window, int radius) {  // NOLINT
   return bernese::window_effects::SetWindowRadius(window, radius);
+}
+
+bool WindowEffects::setWindowMargins(QWindow* window, int left,  // NOLINT
+                                     int top, int right, int bottom) {
+#if QT_CONFIG(wayland)
+  if (window == nullptr || window->handle() == nullptr) {
+    return false;
+  }
+  auto* wayland =
+      window->nativeInterface<QNativeInterface::Private::QWaylandWindow>();
+  if (wayland == nullptr) {
+    return false;
+  }
+  // Qt grows the window by the margins, as for a window that drew none
+  // before.  The window here has its room for them already.
+  const QRect geometry = window->geometry();
+  wayland->setCustomMargins(QMargins(left, top, right, bottom));
+  if (window->geometry() != geometry) {
+    window->setGeometry(geometry);
+  }
+  return true;
+#else
+  Q_UNUSED(window)
+  Q_UNUSED(left)
+  Q_UNUSED(top)
+  Q_UNUSED(right)
+  Q_UNUSED(bottom)
+  return false;
+#endif
 }
 
 void WindowEffects::setPopupOffset(QWindow* window, int x, int y) {  // NOLINT

@@ -18,7 +18,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Effects
 import QtQuick.Templates as T
 import QtQuick.Controls.Gxde
 
@@ -49,11 +48,11 @@ import QtQuick.Controls.Gxde
 // [modifiers, key] list of numbers in strings).  Any other type takes its
 // component from delegates.
 //
-// Like DSettingsDialog, it is a window of its own, modal to the window it is
-// declared in, which open() shows it over.  Dragging the strip at its top
+// Like DSettingsDialog, it is a dialog in a window of its own (see
+// GXAbstractDialog), which open() shows.  Dragging the strip at its top
 // moves it, and Escape closes it.  The groups and the options scroll by the
 // wheel, by dragging, and by flicking, and bounce back at their ends.
-Window {
+GXAbstractDialog {
   id: control
 
   // The layout of the settings, as DSettings reads it from JSON.
@@ -72,61 +71,11 @@ Window {
   // is placed after the name of the option, if it has one.
   property var delegates: ({})
 
-  property font font: Qt.application.font
-
-  // The frame, after DAbstractDialog.  Where the compositor draws the frame
-  // (see compositorFrame), it draws the shadow and the corners instead.
-  property int windowRadius: 8
-  property int shadowRadius: 20
-  property point shadowOffset: Qt.point(0, 4)
-  property color shadowColor: Qt.rgba(0, 0, 0, 0.25)
-  // Blurs what is behind the window where the platform can, as DTK dialogs
-  // do; the dialog is then 78% opaque.
-  property bool enableBlurWindow: true
-
-  readonly property bool blurActive: enableBlurWindow && priv.blurSupported
-  readonly property bool compositorFrame: priv.compositorFrame
-
   // The key of the group or subgroup shown at the top.
   readonly property string currentGroup: priv.currentKey
-  readonly property bool dark: GxdeTheme.isDark
 
   // An option was set to another value.
   signal optionChanged(string key, var value)
-  // The dialog was shown, or hidden, as with the signals of Dialog.
-  signal opened()
-  signal closed()
-
-  // Shows the dialog, centered over the window it belongs to.
-  function open() {
-    const parentWindow = transientParent
-    if (parentWindow && !visible) {
-      x = parentWindow.x + Math.round((parentWindow.width - width) / 2)
-      y = parentWindow.y + Math.round((parentWindow.height - height) / 2)
-    }
-    show()
-    raise()
-    requestActivate()
-  }
-
-  function updatePlatformWindow() {
-    if (!visible)
-      return
-    if (WindowEffects.setNoTitleBar(control, true))
-      priv.compositorFrame = true
-    // The compositor draws the corners then, by the radius it is given.
-    if (priv.compositorFrame)
-      WindowEffects.setWindowRadius(control, control.windowRadius)
-    if (blurActive) {
-      WindowEffects.setBlurBehind(control, Qt.rect(frame.x, frame.y, frame.width, frame.height),
-                                  control.windowRadius)
-      priv.blurSent = true
-    } else if (priv.blurSent) {
-      WindowEffects.clearBlurBehind(control)
-      priv.blurSent = false
-    }
-  }
-
   // The value of an option, by its full key.
   function value(key) {
     // Bindings that call this depend on the revision, to update with the
@@ -184,58 +133,19 @@ Window {
     return text ? qsTranslate(translationContext || "QObject", String(text)) : ""
   }
 
-  flags: Qt.Dialog | Qt.FramelessWindowHint | Qt.WindowTitleHint | Qt.WindowCloseButtonHint
-  modality: Qt.WindowModal
-  color: "transparent"
   // DSettingsDialog is 680 wide, and takes the size hint of its scroll
   // area, which is at most 24 lines high.
-  width: priv.windowWidth
-  height: priv.windowHeight
-  minimumWidth: priv.windowWidth
-  maximumWidth: priv.windowWidth
-  minimumHeight: priv.windowHeight
-  maximumHeight: priv.windowHeight
+  frameWidth: 680
+  frameHeight: priv.closeHeight + Math.round(Math.min(column.height, 24 * fontMetrics.height))
 
   onSettingsChanged: priv.load()
   onBackendChanged: priv.load()
-  onVisibleChanged: {
-    if (visible)
-      opened()
-    else
-      closed()
-    Qt.callLater(updatePlatformWindow)
-  }
-  onWidthChanged: Qt.callLater(updatePlatformWindow)
-  onHeightChanged: Qt.callLater(updatePlatformWindow)
-  onBlurActiveChanged: Qt.callLater(updatePlatformWindow)
   Component.onCompleted: priv.load()
-
-  Shortcut {
-    sequences: [StandardKey.Cancel]
-    onActivated: control.close()
-  }
 
   QtObject {
     id: priv
 
     readonly property int closeHeight: 40
-
-    property bool compositorFrame: false
-    property bool blurSent: false
-    readonly property bool blurSupported: WindowEffects.isBlurSupported()
-    // Without a compositor, the room for the shadow would show black.
-    readonly property bool decorated: WindowEffects.hasCompositing() && !compositorFrame
-    // Under a frame of the compositor the window is clipped round, and the
-    // fill keeps its radius so as not to show in the corners before that.
-    readonly property int radius: decorated || compositorFrame ? control.windowRadius : 0
-    readonly property int shadowExtent: decorated ? Math.max(0, control.shadowRadius) : 0
-    readonly property int marginLeft: Math.max(0, shadowExtent - control.shadowOffset.x)
-    readonly property int marginRight: Math.max(0, shadowExtent + control.shadowOffset.x)
-    readonly property int marginTop: Math.max(0, shadowExtent - control.shadowOffset.y)
-    readonly property int marginBottom: Math.max(0, shadowExtent + control.shadowOffset.y)
-    readonly property int windowWidth: 680 + marginLeft + marginRight
-    readonly property int windowHeight: closeHeight + marginTop + marginBottom
-        + Math.round(Math.min(column.height, 24 * fontMetrics.height))
 
     // {level, key, text} for the navigation.
     property var navigation: []
@@ -396,272 +306,188 @@ Window {
     font: control.font
   }
 
-  // The shadow, cut out under the frame, which may be see-through.
-  Item {
-    id: shadow
-
-    anchors.fill: parent
-    visible: priv.decorated && control.shadowRadius > 0
-    layer.enabled: visible
-    layer.effect: MultiEffect {
-      maskEnabled: true
-      maskInverted: true
-      maskSource: shadowMask
-    }
-
-    RectangularShadow {
-      x: frame.x
-      y: frame.y
-      width: frame.width
-      height: frame.height
-      offset: Qt.vector2d(control.shadowOffset.x, control.shadowOffset.y)
-      radius: priv.radius
-      blur: control.shadowRadius
-      color: control.shadowColor
-    }
+  // Inside the border, and clear of the rounded corner below.
+  SettingsNavigation {
+    x: 1
+    y: 30
+    width: 189
+    height: parent.height - y - 8
+    font: control.font
+    model: priv.navigation
+    currentKey: priv.currentKey
+    onGroupClicked: key => control.scrollToGroup(key)
   }
 
-  Item {
-    id: shadowMask
-
-    anchors.fill: parent
-    visible: false
-    layer.enabled: shadow.visible
-
-    Rectangle {
-      x: frame.x
-      y: frame.y
-      width: frame.width
-      height: frame.height
-      radius: priv.radius
-    }
+  Rectangle {
+    x: 190
+    y: 1
+    width: 1
+    height: parent.height - 2
+    color: control.dark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(0, 0, 0, 0.1)
   }
 
-  Item {
-    id: frame
+  TitleBarButton {
+    anchors.right: parent.right
+    anchors.rightMargin: 1
+    anchors.top: parent.top
+    anchors.topMargin: 1
+    name: "close"
+    hasDisabledPicture: false
+    onClicked: control.close()
+  }
 
-    x: priv.marginLeft
-    y: priv.marginTop
-    width: control.width - priv.marginLeft - priv.marginRight
-    height: control.height - priv.marginTop - priv.marginBottom
+  Flickable {
+    id: content
 
-    Rectangle {
-      anchors.fill: parent
-      radius: priv.radius
-      // DTK dialogs over a blur are 78% opaque.
-      color: control.blurActive ? Qt.alpha(GxdePalette.dialogBackground, 0.78)
-                                : GxdePalette.dialogBackground
+    x: 192
+    y: priv.closeHeight
+    width: parent.width - x - 1
+    height: parent.height - y - 1
+    clip: true
+    contentWidth: width
+    contentHeight: column.height
+    // Dragged with the mouse or a finger too, and bounces back at the ends.
+    boundsBehavior: Flickable.DragAndOvershootBounds
+    onContentYChanged: priv.updateCurrent()
+    // A drag takes over from the scrolling of the wheel or of
+    // scrollToGroup().
+    onMovementStarted: contentScroll.stop()
+
+    T.ScrollBar.vertical: ScrollBar {
+      // Clear of the rounded corner.
+      bottomPadding: 8
     }
 
-    Rectangle {
-      anchors.fill: parent
-      visible: !priv.compositorFrame
-      radius: priv.radius
-      color: "transparent"
-      border.width: 1
-      border.color: GxdePalette.dialogBorder
-    }
+    WheelScroller {
+      id: contentScroll
 
-    // Dragging where no control takes the mouse, which is the strip at the
-    // top as the views scroll by dragging, moves the window.
-    MouseArea {
-      property bool moveOnDrag: false
-
-      anchors.fill: parent
-      acceptedButtons: Qt.LeftButton
-      onPressed: moveOnDrag = true
-      onReleased: moveOnDrag = false
-      onPositionChanged: {
-        if (moveOnDrag) {
-          moveOnDrag = false
-          control.startSystemMove()
-        }
+      view: content
+      // The wheel takes over from scrollToGroup() by stopping it, after
+      // which the selection follows the content again.
+      onRunningChanged: {
+        if (!running)
+          priv.scrolling = false
       }
     }
 
-    // Inside the border, and clear of the rounded corner below.
-    SettingsNavigation {
-      x: 1
-      y: 30
-      width: 189
-      height: parent.height - y - 8
-      font: control.font
-      model: priv.navigation
-      currentKey: priv.currentKey
-      onGroupClicked: key => control.scrollToGroup(key)
-    }
+    Column {
+      id: column
 
-    Rectangle {
-      x: 190
-      y: 1
-      width: 1
-      height: parent.height - 2
-      color: control.dark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(0, 0, 0, 0.1)
-    }
+      x: 20
+      width: content.width - x - 12
 
-    TitleBarButton {
-      anchors.right: parent.right
-      anchors.rightMargin: 1
-      anchors.top: parent.top
-      anchors.topMargin: 1
-      name: "close"
-      hasDisabledPicture: false
-      onClicked: control.close()
-    }
+      Repeater {
+        id: titles
 
-    Flickable {
-      id: content
+        model: priv.entries
 
-      x: 192
-      y: priv.closeHeight
-      width: parent.width - x - 1
-      height: parent.height - y - 1
-      clip: true
-      contentWidth: width
-      contentHeight: column.height
-      // Dragged with the mouse or a finger too, and bounces back at the ends.
-      boundsBehavior: Flickable.DragAndOvershootBounds
-      onContentYChanged: priv.updateCurrent()
-      // A drag takes over from the scrolling of the wheel or of
-      // scrollToGroup().
-      onMovementStarted: contentScroll.stop()
+        delegate: Item {
+          id: row
 
-      T.ScrollBar.vertical: ScrollBar {
-        // Clear of the rounded corner.
-        bottomPadding: 8
-      }
+          required property var modelData
 
-      WheelScroller {
-        id: contentScroll
+          readonly property var entry: modelData
+          readonly property bool isTitle: entry.kind === "title" || entry.kind === "subtitle"
+          readonly property string type: entry.option?.type ?? ""
+          // Check boxes and radio groups take the whole row, as in DTK.
+          readonly property bool fullRow: (type === "checkbox" || type === "radiogroup")
+                                          && !(type in control.delegates)
 
-        view: content
-        // The wheel takes over from scrollToGroup() by stopping it, after
-        // which the selection follows the content again.
-        onRunningChanged: {
-          if (!running)
-            priv.scrolling = false
-        }
-      }
-
-      Column {
-        id: column
-
-        x: 20
-        width: content.width - x - 12
-
-        Repeater {
-          id: titles
-
-          model: priv.entries
-
-          delegate: Item {
-            id: row
-
-            required property var modelData
-
-            readonly property var entry: modelData
-            readonly property bool isTitle: entry.kind === "title" || entry.kind === "subtitle"
-            readonly property string type: entry.option?.type ?? ""
-            // Check boxes and radio groups take the whole row, as in DTK.
-            readonly property bool fullRow: (type === "checkbox" || type === "radiogroup")
-                                            && !(type in control.delegates)
-
-            width: column.width
-            height: {
-              switch (entry.kind) {
-              case "title": return 20 + 8
-              case "subtitle": return 20 + 10
-              case "space": return 4
-              }
-              return Math.max(30, holder.height)
+          width: column.width
+          height: {
+            switch (entry.kind) {
+            case "title": return 20 + 8
+            case "subtitle": return 20 + 10
+            case "space": return 4
             }
+            return Math.max(30, holder.height)
+          }
 
-            Component.onCompleted: {
-              if (entry.kind === "option") {
-                priv.editorFor(type).createObject(holder, {
-                  option: entry.option,
-                  dialog: control
-                })
-              }
-            }
-
-            Row {
-              width: parent.width
-              height: 20
-              spacing: 10
-              visible: row.entry.kind === "title"
-
-              Text {
-                id: titleText
-
-                anchors.verticalCenter: parent.verticalCenter
-                text: row.entry.text ?? ""
-                font.family: control.font.family
-                font.pixelSize: 14
-                font.weight: 550
-                color: GxdePalette.text
-              }
-
-              Rectangle {
-                anchors.verticalCenter: parent.verticalCenter
-                width: parent.width - titleText.width - parent.spacing
-                height: 1
-                color: control.dark ? Qt.rgba(1, 1, 1, 0.1) : Qt.rgba(0, 0, 0, 0.1)
-              }
-            }
-
-            Text {
-              height: 20
-              visible: row.entry.kind === "subtitle"
-              verticalAlignment: Text.AlignVCenter
-              text: row.entry.text ?? ""
-              font.family: control.font.family
-              font.pixelSize: control.font.pixelSize > 0 ? control.font.pixelSize : 13
-              font.weight: 520
-              color: GxdePalette.text
-            }
-
-            // The name of an option, before its editor.
-            Text {
-              x: 5
-              width: 155
-              anchors.verticalCenter: parent.verticalCenter
-              visible: row.entry.kind === "option" && !row.fullRow && !!row.entry.option.name
-              text: visible ? control.tr(row.entry.option.name) : ""
-              elide: Text.ElideRight
-              font: control.font
-              color: GxdePalette.text
-            }
-
-            Item {
-              id: holder
-
-              x: row.fullRow ? 0 : row.entry.option?.name ? 180 : 5
-              anchors.verticalCenter: parent.verticalCenter
-              width: childrenRect.width
-              height: childrenRect.height
+          Component.onCompleted: {
+            if (entry.kind === "option") {
+              priv.editorFor(type).createObject(holder, {
+                option: entry.option,
+                dialog: control
+              })
             }
           }
-        }
 
-        Item {
-          width: 1
-          height: 40
-        }
+          Row {
+            width: parent.width
+            height: 20
+            spacing: 10
+            visible: row.entry.kind === "title"
 
-        Button {
-          anchors.horizontalCenter: parent.horizontalCenter
-          width: 310
-          height: 36
-          highlighted: true
-          text: qsTranslate("QObject", "Restore Defaults")
-          onClicked: control.restoreDefaults()
-        }
+            Text {
+              id: titleText
 
-        Item {
-          width: 1
-          height: 40
+              anchors.verticalCenter: parent.verticalCenter
+              text: row.entry.text ?? ""
+              font.family: control.font.family
+              font.pixelSize: 14
+              font.weight: 550
+              color: GxdePalette.text
+            }
+
+            Rectangle {
+              anchors.verticalCenter: parent.verticalCenter
+              width: parent.width - titleText.width - parent.spacing
+              height: 1
+              color: control.dark ? Qt.rgba(1, 1, 1, 0.1) : Qt.rgba(0, 0, 0, 0.1)
+            }
+          }
+
+          Text {
+            height: 20
+            visible: row.entry.kind === "subtitle"
+            verticalAlignment: Text.AlignVCenter
+            text: row.entry.text ?? ""
+            font.family: control.font.family
+            font.pixelSize: control.font.pixelSize > 0 ? control.font.pixelSize : 13
+            font.weight: 520
+            color: GxdePalette.text
+          }
+
+          // The name of an option, before its editor.
+          Text {
+            x: 5
+            width: 155
+            anchors.verticalCenter: parent.verticalCenter
+            visible: row.entry.kind === "option" && !row.fullRow && !!row.entry.option.name
+            text: visible ? control.tr(row.entry.option.name) : ""
+            elide: Text.ElideRight
+            font: control.font
+            color: GxdePalette.text
+          }
+
+          Item {
+            id: holder
+
+            x: row.fullRow ? 0 : row.entry.option?.name ? 180 : 5
+            anchors.verticalCenter: parent.verticalCenter
+            width: childrenRect.width
+            height: childrenRect.height
+          }
         }
+      }
+
+      Item {
+        width: 1
+        height: 40
+      }
+
+      Button {
+        anchors.horizontalCenter: parent.horizontalCenter
+        width: 310
+        height: 36
+        highlighted: true
+        text: qsTranslate("QObject", "Restore Defaults")
+        onClicked: control.restoreDefaults()
+      }
+
+      Item {
+        width: 1
+        height: 40
       }
     }
   }
