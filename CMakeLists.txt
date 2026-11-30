@@ -34,11 +34,14 @@ find_package(Qt6 REQUIRED COMPONENTS
   Core
   DBus
   Gui
-  GuiPrivate
   Qml
   Quick
   QuickControls2
 )
+
+if(Qt6_VERSION VERSION_GREATER_EQUAL 6.9)
+  find_package(Qt6 REQUIRED COMPONENTS GuiPrivate)
+endif()
 find_package(GxdeBerneseQt6 0.1.1 REQUIRED)
 
 # QWindowKit, vendored in libs/qwindowkit, makes GXMainWindow frameless.  Only
