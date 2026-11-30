@@ -141,6 +141,10 @@ QtObject {
     const state = control.checkState ?? (control.checked ? Qt.Checked : Qt.Unchecked)
     let name = prefix + (state === Qt.Checked ? "_checked"
                          : state === Qt.PartiallyChecked ? "_mixed" : "_unchecked")
-    return name + pick(control, "", "_hover", "_press", "_focus", "_insensitive")
+    name += pick(control, "", "_hover", "_press", "_focus", "_insensitive")
+    // DTK names these two dark pictures apart.
+    if (dark && (name === "radio_unchecked_hover" || name === "radio_unchecked_press"))
+      name += "_dark"
+    return name
   }
 }

@@ -64,6 +64,8 @@ qt_add_library(gxde_style_plugin SHARED
   src/style/file_system_model/file_system_model.cc
   src/style/gxde_theme/gxde_theme.h
   src/style/gxde_theme/gxde_theme.cc
+  src/style/key_sequence/key_sequence.h
+  src/style/key_sequence/key_sequence.cc
   src/style/main_window_background/main_window_background.h
   src/style/main_window_background/main_window_background.cc
   src/style/theme_icon/theme_icon.h
@@ -84,6 +86,7 @@ target_include_directories(gxde_style_plugin
     ${CMAKE_CURRENT_SOURCE_DIR}/src/style/avatar_image
     ${CMAKE_CURRENT_SOURCE_DIR}/src/style/file_system_model
     ${CMAKE_CURRENT_SOURCE_DIR}/src/style/gxde_theme
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/style/key_sequence
     ${CMAKE_CURRENT_SOURCE_DIR}/src/style/main_window_background
     ${CMAKE_CURRENT_SOURCE_DIR}/src/style/theme_icon
     ${CMAKE_CURRENT_SOURCE_DIR}/src/style/window_agent
@@ -121,6 +124,7 @@ set(GXDE_STYLE_QML_FILES
   ${GXDE_STYLE_QML_DIR}/GXFileView.qml
   ${GXDE_STYLE_QML_DIR}/GroupBox.qml
   ${GXDE_STYLE_QML_DIR}/GXMainWindow.qml
+  ${GXDE_STYLE_QML_DIR}/GXSettingsDialog.qml
   ${GXDE_STYLE_QML_DIR}/GXSideBar.qml
   ${GXDE_STYLE_QML_DIR}/GXTitleBar.qml
   ${GXDE_STYLE_QML_DIR}/GxdePalette.qml
@@ -152,8 +156,12 @@ set(GXDE_STYLE_QML_FILES
   ${GXDE_STYLE_QML_DIR}/impl/EditFrame.qml
   ${GXDE_STYLE_QML_DIR}/impl/ModuleListDelegate.qml
   ${GXDE_STYLE_QML_DIR}/impl/ModuleTile.qml
+  ${GXDE_STYLE_QML_DIR}/impl/SettingsButtonGroup.qml
+  ${GXDE_STYLE_QML_DIR}/impl/SettingsNavigation.qml
+  ${GXDE_STYLE_QML_DIR}/impl/ShortcutEdit.qml
   ${GXDE_STYLE_QML_DIR}/impl/TitleBarButton.qml
   ${GXDE_STYLE_QML_DIR}/impl/ToolBarButton.qml
+  ${GXDE_STYLE_QML_DIR}/impl/WheelScroller.qml
 )
 
 # RectangularShadow was added to QtQuick.Effects in Qt 6.9, but Menu.qml uses
@@ -180,8 +188,12 @@ set_source_files_properties(
   ${GXDE_STYLE_QML_DIR}/impl/EditFrame.qml
   ${GXDE_STYLE_QML_DIR}/impl/ModuleListDelegate.qml
   ${GXDE_STYLE_QML_DIR}/impl/ModuleTile.qml
+  ${GXDE_STYLE_QML_DIR}/impl/SettingsButtonGroup.qml
+  ${GXDE_STYLE_QML_DIR}/impl/SettingsNavigation.qml
+  ${GXDE_STYLE_QML_DIR}/impl/ShortcutEdit.qml
   ${GXDE_STYLE_QML_DIR}/impl/TitleBarButton.qml
   ${GXDE_STYLE_QML_DIR}/impl/ToolBarButton.qml
+  ${GXDE_STYLE_QML_DIR}/impl/WheelScroller.qml
   PROPERTIES QT_QML_INTERNAL_TYPE TRUE
 )
 

@@ -47,11 +47,15 @@ T.DialogButtonBox {
 
     width: control.count > 0 ? control.availableWidth / control.count : implicitWidth
     implicitWidth: Math.max(implicitBackgroundWidth, implicitContentWidth + leftPadding + rightPadding)
-    implicitHeight: 28
+    implicitHeight: 29
     leftPadding: 12
     rightPadding: 12
+    // Inside the border of the dialog, and right of the line between
+    // buttons, so that a highlight keeps to the rounded corners.
     topInset: 1
-    leftInset: first ? 0 : 1
+    leftInset: 1
+    rightInset: last ? 1 : 0
+    bottomInset: 1
 
     contentItem: IconLabel {
       text: action.text
@@ -66,6 +70,7 @@ T.DialogButtonBox {
     background: Rectangle {
       implicitWidth: 80
       visible: action.down || action.hovered
+      // The inner radius of the border.
       bottomLeftRadius: action.first ? control.cornerRadius - 1 : 0
       bottomRightRadius: action.last ? control.cornerRadius - 1 : 0
       gradient: Gradient {
@@ -77,7 +82,7 @@ T.DialogButtonBox {
 
   contentItem: ListView {
     implicitWidth: contentWidth
-    implicitHeight: 28
+    implicitHeight: 29
     model: control.contentModel
     spacing: control.spacing
     orientation: ListView.Horizontal

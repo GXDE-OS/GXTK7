@@ -90,6 +90,19 @@ class WindowEffects : public QObject {
   Q_INVOKABLE bool setNoTitleBar(QWindow* window, bool no_title_bar);  // NOLINT
 
   /**
+   * @brief Sets the corner radius the Wayland compositor draws.
+   *
+   * Treeland rounds a window that has no title bar only by this radius, and
+   * takes 0 for its default, so use 1 for a square window.
+   *
+   * @note Call this again after each show.
+   * @param window The window, may be null.
+   * @param radius The radius in logical pixels.
+   * @return True when the radius was sent.
+   */
+  Q_INVOKABLE bool setWindowRadius(QWindow* window, int radius);  // NOLINT
+
+  /**
    * @brief Moves a Wayland popup from where the compositor puts it.
    *
    * On Wayland, a menu opens at the bottom left of its parent item.  Popups

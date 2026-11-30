@@ -215,7 +215,7 @@ For more, please refer to the [widget gallery example](./examples/gallery/) and 
 - [ ] `GXSeparatorHorizontal`
 - [ ] `GXSeparatorVertical`
 - [ ] `GXSettingsWidgetFactory`
-- [ ] `GXSettingsDialog`
+- [X] `GXSettingsDialog`
 - [ ] `GXSettingsOption`
 - [ ] `GXShortcutEditLabel`
 - [ ] `GXShortcutEdit`

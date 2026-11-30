@@ -15,6 +15,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import QtCore
 import QtQuick
 import QtQuick.Controls.Gxde
 import QtQuick.Layouts
@@ -81,6 +82,10 @@ ApplicationWindow {
             enabled: false
           }
           MenuSeparator { }
+          MenuItem {
+            text: qsTr("Settings")
+            onTriggered: settingsDialog.open()
+          }
           MenuItem {
             text: qsTr("About")
             onTriggered: testDialog.open()
@@ -445,6 +450,11 @@ ApplicationWindow {
             }
 
             Button {
+              text: qsTr("Open Settings")
+              onClicked: settingsDialog.open()
+            }
+
+            Button {
               id: tipButton
               text: qsTr("Hover Me")
               ToolTip.visible: hovered
@@ -581,6 +591,44 @@ ApplicationWindow {
         }
       }
     }
+  }
+
+  // The settings dialog, with one option of each kind.  The values are kept
+  // in the settings file of the gallery.
+  GXSettingsDialog {
+    id: settingsDialog
+
+    backend: Settings {
+      category: "settings"
+    }
+    settings: ({ groups: [
+      { key: "base", name: qsTr("Basic"), groups: [
+        { key: "open_action", name: qsTr("Open behavior"), options: [
+          { key: "new_window", type: "checkbox", default: false,
+            text: qsTr("Always open folder in new window") },
+          { key: "open_file", name: qsTr("Open file:"), type: "combobox", default: 1,
+            items: [qsTr("Click"), qsTr("Double click")] }
+        ]},
+        { key: "view", name: qsTr("View"), options: [
+          { key: "mode", name: qsTr("Default view:"), type: "combobox", default: "icon",
+            items: { keys: ["icon", "list"], values: [qsTr("Icon"), qsTr("List")] } },
+          { key: "icon_size", name: qsTr("Icon size:"), type: "slider", min: 0, max: 4, default: 1 },
+          { key: "columns", name: qsTr("Columns:"), type: "spinbutton", min: 1, max: 12, default: 4 },
+          { key: "align", name: qsTr("Alignment:"), type: "buttongroup", items: ["L", "C", "R"], default: 0 }
+        ]}
+      ]},
+      { key: "advance", name: qsTr("Advanced"), groups: [
+        { key: "shortcuts", name: qsTr("Shortcuts"), options: [
+          { key: "new_window", name: qsTr("New window:"), type: "shortcut", default: "Ctrl+N" },
+          { key: "search", name: qsTr("Search:"), type: "shortcut", default: "Ctrl+F" }
+        ]},
+        { key: "terminal", name: qsTr("Terminal"), options: [
+          { key: "command", name: qsTr("Command:"), type: "lineedit", default: "gxde-terminal" },
+          { key: "exit", type: "radiogroup", default: 0,
+            items: [qsTr("Minimize to tray"), qsTr("Exit")] }
+        ]}
+      ]}
+    ]})
   }
 
   Dialog {

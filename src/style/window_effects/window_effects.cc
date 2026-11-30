@@ -51,6 +51,10 @@ bool WindowEffects::setNoTitleBar(QWindow* window, bool no_title_bar) {  // NOLI
   return bernese::window_effects::SetNoTitleBar(window, no_title_bar);
 }
 
+bool WindowEffects::setWindowRadius(QWindow* window, int radius) {  // NOLINT
+  return bernese::window_effects::SetWindowRadius(window, radius);
+}
+
 void WindowEffects::setPopupOffset(QWindow* window, int x, int y) {  // NOLINT
   if (window != nullptr) {
     window->setProperty("_q_waylandPopupOffset", QPoint(x, y));
