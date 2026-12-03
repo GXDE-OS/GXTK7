@@ -205,9 +205,13 @@ set_source_files_properties(
   ${GXDE_STYLE_QML_DIR}/impl/ShortcutEdit.qml
   ${GXDE_STYLE_QML_DIR}/impl/TitleBarButton.qml
   ${GXDE_STYLE_QML_DIR}/impl/ToolBarButton.qml
-  ${GXDE_STYLE_QML_DIR}/impl/WheelScroller.qml
   PROPERTIES QT_QML_INTERNAL_TYPE TRUE
 )
+
+# WheelScroller is used by SettingsNavigation.qml, which lives in the impl/
+# subdirectory.  Internal types are only visible through the module's root
+# qmldir, and a QML file in impl/ has no qmldir of its own to import it from,
+# so keep this one public.
 
 if(Qt6_VERSION VERSION_LESS 6.9)
   set_source_files_properties(${GXDE_STYLE_QML_DIR}/RectangularShadow.qml
