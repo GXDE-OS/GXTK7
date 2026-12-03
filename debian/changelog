@@ -1,8 +1,12 @@
-gxtk7 (0.1.4-3) UNRELEASED; urgency=medium
+gxtk7 (0.1.4-4) UNRELEASED; urgency=medium
 
+  [ CharOfString ]
   * Fixed menu style on X11 (Qt 6.8)
 
- -- CharOfString <root@charofstring.cc>  Mon, 30 Nov 2026 02:21:24 -0600
+  [ gfdgd_xi ]
+  * fix(qml): Make WheelScroller public so SettingsNavigation can resolve it
+
+ -- gfdgd_xi <3025613752@qq.com>  Thu, 03 Dec 2026 20:45:04 +0800
 
 gxtk7 (0.1.4-2) UNRELEASED; urgency=medium
 
