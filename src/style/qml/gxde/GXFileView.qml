@@ -841,6 +841,9 @@ FocusScope {
               anchors.verticalCenter: parent.verticalCenter
               visible: section.sorted
               rotation: fsModel.sortOrder === Qt.AscendingOrder ? 180 : 0
+              // The SVG needs one to keep its size across scale changes; the
+              // PNG has @2x variants, which one would hide.
+              sourceSize: control.dark ? Qt.size(12, 12) : undefined
               source: control.dark ? "assets/dark/header_arrow_down.svg"
                                    : "assets/light/header_arrow_down.png"
             }

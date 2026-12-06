@@ -26,6 +26,12 @@ T.AbstractButton {
   property url pressSource
   property url checkedSource
   property url disabledSource
+  // Set it for SVG pictures.  Without it Qt picks the size of a vector
+  // picture from the screen scale each time it loads one, and after a
+  // fractional scale change (1 to 1.25) the pictures already loaded come back
+  // smaller than the ones loaded afterwards: the button would change size on
+  // hover.  Leave it unset for PNG pictures, whose @2x variants it would hide.
+  property size sourceSize
 
   readonly property url currentSource: {
     if (!enabled && disabledSource.toString())
@@ -48,6 +54,7 @@ T.AbstractButton {
 
   contentItem: Image {
     source: control.currentSource
+    sourceSize: control.sourceSize.width > 0 ? control.sourceSize : undefined
     fillMode: Image.Pad
     horizontalAlignment: Image.AlignHCenter
     verticalAlignment: Image.AlignVCenter

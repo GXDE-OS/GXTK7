@@ -27,6 +27,7 @@ ImageButton {
   readonly property string prefix: Qt.resolvedUrl("../assets/%1/window/%2_"
                                                   .arg(GxdePalette.assetDir).arg(name))
 
+  sourceSize: Qt.size(40, 40)
   normalSource: prefix + "normal.svg"
   hoverSource: prefix + "hover.svg"
   pressSource: prefix + "press.svg"
