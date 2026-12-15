@@ -1,3 +1,9 @@
+gxtk7 (0.1.4-6) UNRELEASED; urgency=medium
+
+  * Fixed issue of window background malfuncing.
+
+ -- CharOfString <root@charofstring.cc>  Tue, 15 Dec 2026 08:22:46 -0600
+
 gxtk7 (0.1.4-5) UNRELEASED; urgency=medium
 
   * Fixed UI zoom issue when DPI/scale changes.
