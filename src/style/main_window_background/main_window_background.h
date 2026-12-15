@@ -168,11 +168,13 @@ class MainWindowBackground : public QObject {
       gxde::MainWindowBackground::Place place) const;
 
   /**
-   * @brief Copies a picture to the user configuration of this application.
+   * @brief Saves a picture, as PNG, to the user configuration of this
+   *        application.
    * @param theme The theme the picture is for.
    * @param image_path A local file path or file URL.
    * @param place The place of the picture.
-   * @return True when the copy worked.
+   * @return True when the picture was read and saved.  Otherwise the one set
+   *         before is kept.
    */
   Q_INVOKABLE bool setUserBackground(  // NOLINT(readability-identifier-naming)
       gxde::MainWindowBackground::Theme theme, const QString& image_path,

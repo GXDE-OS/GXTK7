@@ -21,6 +21,11 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QImage>
+#include <QImageReader>
+#include <QImageWriter>
+#include <QMimeDatabase>
+#include <QSaveFile>
 #include <QUrlQuery>
 
 #include "src/style/gxde_theme/gxde_theme.h"
@@ -49,6 +54,43 @@ bool IsValidPlace(MainWindowBackground::Place place) {
 QString ToLocalPath(const QString& path_or_url) {
   const QUrl url(path_or_url);
   return url.isLocalFile() ? url.toLocalFile() : path_or_url;
+}
+
+// zlib's fast levels: a photo is saved several times faster than by default,
+// for a file only a little larger.
+constexpr int kPngQuality = 80;
+
+
+bool SaveAsPng(const QString& source, const QString& target) {
+  const QString format =
+      QMimeDatabase().mimeTypeForFile(source, QMimeDatabase::MatchContent).preferredSuffix();
+
+  QSaveFile output(target);
+  if (format == QLatin1String("png")) {
+    QFile input(source);
+    if (!input.open(QIODevice::ReadOnly) || !output.open(QIODevice::WriteOnly)) {
+      return false;
+    }
+    const QByteArray data = input.readAll();
+    return input.error() == QFileDevice::NoError && output.write(data) == data.size() &&
+           output.commit();
+  }
+
+  QImageReader reader(source, format.toLatin1());
+  reader.setAutoTransform(true);
+  QImage image = reader.read();
+  if (image.isNull()) {
+    // Not a format Qt knows by that name; let it find out.
+    QImageReader fallback(source);
+    fallback.setAutoTransform(true);
+    image = fallback.read();
+  }
+  if (image.isNull() || !output.open(QIODevice::WriteOnly)) {
+    return false;
+  }
+  QImageWriter writer(&output, "png");
+  writer.setQuality(kPngQuality);
+  return writer.write(image) && output.commit();
 }
 
 }  // namespace
@@ -182,10 +224,7 @@ bool MainWindowBackground::setUserBackground(  // NOLINT(readability-identifier-
   if (!QDir().mkpath(QFileInfo(target).absolutePath())) {
     return false;
   }
-  if (QFile::exists(target) && !QFile::remove(target)) {
-    return false;
-  }
-  return QFile::copy(source, target);
+  return SaveAsPng(source, target);
 }
 
 bool MainWindowBackground::removeUserBackground(  // NOLINT(readability-identifier-naming)
