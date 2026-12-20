@@ -24,14 +24,9 @@ import QtQuick.Window
 T.Menu {
   id: control
 
-  readonly property bool wayland: Qt.platform.pluginName.startsWith("wayland")
   // The same on X11 as on Wayland.
   readonly property int radius: 8
   readonly property int shadowMargin: 18
-  // Qt does not grow popup windows by negative insets on Wayland, which
-  // would clip the shadow.  There the shadow room is padding inside the
-  // window instead, and the window moves back by it.
-  readonly property int windowMargin: wayland ? shadowMargin : 0
   property bool blurBehind: false
 
   // Whole pixels: before Qt 6.11.1 a popup window truncates its size, and
@@ -41,19 +36,21 @@ T.Menu {
   implicitHeight: Math.ceil(Math.max(implicitBackgroundHeight + topInset + bottomInset,
                                      contentHeight + topPadding + bottomPadding))
 
-  leftPadding: windowMargin
-  rightPadding: windowMargin
+  leftPadding: 0
+  rightPadding: 0
   // The first and the last item start below the rounded corners, which
   // their square highlight would stick out of.
-  topPadding: Math.max(4, radius) + windowMargin
-  bottomPadding: Math.max(4, radius) + windowMargin
+  topPadding: Math.max(4, radius)
+  bottomPadding: Math.max(4, radius)
   margins: 0
   overlap: 0
   popupType: T.Popup.Window
-  leftInset: windowMargin - shadowMargin
-  rightInset: windowMargin - shadowMargin
-  topInset: windowMargin - shadowMargin
-  bottomInset: windowMargin - shadowMargin
+  // The popup window includes the shadow room, and Qt moves it back by the
+  // insets so that the panel, not the window, opens at the anchor.
+  leftInset: -shadowMargin
+  rightInset: -shadowMargin
+  topInset: -shadowMargin
+  bottomInset: -shadowMargin
 
   function updateBlur() {
     const window = background.Window.window
@@ -120,16 +117,6 @@ T.Menu {
   background: Item {
     implicitWidth: 159 + 2 * control.shadowMargin
     implicitHeight: 19 + 2 * control.shadowMargin
-
-    // On Wayland the menu opens at the bottom left of its parent, with the
-    // window there, not the panel inside its shadow room.  Qt reads the
-    // offset when it shows the window, right after the menu moves into it.
-    Window.onWindowChanged: {
-      const window = Window.window
-      if (control.windowMargin > 0 && window
-          && (!control.parent || window !== control.parent.Window.window))
-        WindowEffects.setPopupOffset(window, -control.windowMargin, -control.windowMargin)
-    }
 
     Item {
       id: shadow
