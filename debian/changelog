@@ -1,3 +1,9 @@
+gxtk7 (0.1.4-7) UNRELEASED; urgency=medium
+
+  * Fixed Wayland menu popups opening offset from their anchor.
+
+ -- shenmo <shenmo@spark-app.store>  Sun, 20 Dec 2026 11:10:00 +0800
+
 gxtk7 (0.1.4-6) UNRELEASED; urgency=medium
 
   * Fixed issue of window background malfuncing.
