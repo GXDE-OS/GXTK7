@@ -16,7 +16,7 @@ depends=(
   'qt6-declarative'
 )
 
-makedepends=('cmake')
+makedepends=('cmake' 'qt6-tools')
 
 build() {
   cmake -B build -S "$startdir/.." \

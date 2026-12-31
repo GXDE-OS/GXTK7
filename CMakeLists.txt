@@ -34,13 +34,14 @@ find_package(Qt6 REQUIRED COMPONENTS
   Core
   DBus
   Gui
+  LinguistTools
   Qml
   Quick
   QuickControls2
 )
 
 if(Qt6_VERSION VERSION_GREATER_EQUAL 6.9)
-  find_package(Qt6 REQUIRED COMPONENTS GuiPrivate)
+  find_package(Qt6 REQUIRED COMPONENTS CorePrivate GuiPrivate)
 endif()
 find_package(GxdeBerneseQt6 0.1.1 REQUIRED)
 
@@ -77,6 +78,7 @@ qt_add_library(gxde_style_plugin SHARED
   src/style/main_window_background/main_window_background.cc
   src/style/theme_icon/theme_icon.h
   src/style/theme_icon/theme_icon.cc
+  src/style/translations/translations.cc
   src/style/window_agent/window_agent.h
   src/style/window_agent/window_agent.cc
   src/style/window_effects/window_effects.h
@@ -108,6 +110,7 @@ target_link_libraries(gxde_style_plugin
     Qt6::Quick
     Qt6::QuickControls2
   PRIVATE
+    Qt6::CorePrivate
     Qt6::DBus
     Qt6::GuiPrivate
     GxdeBernese::Qt6
@@ -234,6 +237,19 @@ qt_add_qml_module(gxde_style_plugin
   IMPORTS QtQuick.Controls.Basic
   QML_FILES ${GXDE_STYLE_QML_FILES}
   RESOURCES ${GXDE_STYLE_ASSETS}
+)
+
+# The texts of the style, built into it.  Run the update_translations target
+# after changing them.  Translations marked unfinished are used as well, but a
+# native speaker has not checked them yet.
+file(GLOB GXDE_STYLE_TS_FILES CONFIGURE_DEPENDS
+  ${CMAKE_CURRENT_SOURCE_DIR}/translations/gxtk7_*.ts
+)
+qt_add_translations(gxde_style_plugin
+  SOURCE_TARGETS gxde_style_plugin
+  TS_FILES ${GXDE_STYLE_TS_FILES}
+  RESOURCE_PREFIX "/gxde/translations"
+  LUPDATE_OPTIONS -no-obsolete -locations none
 )
 
 # The QML files are compiled into the backing library's resources, so the
