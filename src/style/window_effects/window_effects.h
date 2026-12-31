@@ -119,11 +119,21 @@ class WindowEffects : public QObject {
                                     int right, int bottom);
 
   /**
+   * @brief Whether Qt leaves negative insets out of popup windows.
+   *
+   * Qt does so on Wayland since 6.11.1.  A shadow drawn in the insets is
+   * clipped there, and needs room inside the popup instead.
+   * @note This checks the Qt version at run time, not at build time.
+   * @return True on Wayland with Qt 6.11.1 or later.
+   */
+  Q_INVOKABLE bool popupIgnoresInsets() const;  // NOLINT
+
+  /**
    * @brief Moves a Wayland popup from where the compositor puts it.
    *
    * On Wayland, a menu opens at the bottom left of its parent item.  Popups
    * that draw a shadow inside the window need moving back by its size.
-   * @note Call this before the popup is shown.
+   * @note Call this before the popup is shown.  Qt before 6.12 ignores it.
    * @param window The popup window, may be null.
    * @param x Offset to the right, in logical pixels.
    * @param y Offset down, in logical pixels.

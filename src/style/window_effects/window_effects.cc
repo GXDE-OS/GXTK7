@@ -18,8 +18,10 @@
 #include <bernese/window_effects.h>
 
 #include <QGuiApplication>
+#include <QLibraryInfo>
 #include <QMargins>
 #include <QRect>
+#include <QVersionNumber>
 #include <QtGui/qpa/qplatformwindow_p.h>
 #include <QPoint>
 
@@ -85,6 +87,11 @@ bool WindowEffects::setWindowMargins(QWindow* window, int left,  // NOLINT
   Q_UNUSED(bottom)
   return false;
 #endif
+}
+
+bool WindowEffects::popupIgnoresInsets() const {  // NOLINT
+  return QGuiApplication::platformName().startsWith(QLatin1String("wayland")) &&
+         QLibraryInfo::version() >= QVersionNumber(6, 11, 1);
 }
 
 void WindowEffects::setPopupOffset(QWindow* window, int x, int y) {  // NOLINT

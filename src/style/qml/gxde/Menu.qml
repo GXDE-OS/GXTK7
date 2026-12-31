@@ -27,6 +27,12 @@ T.Menu {
   // The same on X11 as on Wayland.
   readonly property int radius: 8
   readonly property int shadowMargin: 18
+
+  // Since Qt 6.11.1, popup windows on Wayland do not grow by negative insets,
+  // which would clip the shadow.  There the shadow room is padding inside the
+  // window instead, and the window moves back by it.  Elsewhere Qt adds the
+  // insets to the window, and moves it back itself.
+  readonly property int windowMargin: WindowEffects.popupIgnoresInsets() ? shadowMargin : 0
   property bool blurBehind: false
 
   // Whole pixels: before Qt 6.11.1 a popup window truncates its size, and
@@ -36,21 +42,19 @@ T.Menu {
   implicitHeight: Math.ceil(Math.max(implicitBackgroundHeight + topInset + bottomInset,
                                      contentHeight + topPadding + bottomPadding))
 
-  leftPadding: 0
-  rightPadding: 0
-  // The first and the last item start below the rounded corners, which
-  // their square highlight would stick out of.
-  topPadding: Math.max(4, radius)
-  bottomPadding: Math.max(4, radius)
+  leftPadding: windowMargin
+  rightPadding: windowMargin
+  // The first and the last item stay clear of the rounded corners, with a bit
+  // of room to spare: their square highlight looks cramped right at the curve.
+  topPadding: radius + 2 + windowMargin
+  bottomPadding: radius + 2 + windowMargin
   margins: 0
   overlap: 0
   popupType: T.Popup.Window
-  // The popup window includes the shadow room, and Qt moves it back by the
-  // insets so that the panel, not the window, opens at the anchor.
-  leftInset: -shadowMargin
-  rightInset: -shadowMargin
-  topInset: -shadowMargin
-  bottomInset: -shadowMargin
+  leftInset: windowMargin - shadowMargin
+  rightInset: windowMargin - shadowMargin
+  topInset: windowMargin - shadowMargin
+  bottomInset: windowMargin - shadowMargin
 
   function updateBlur() {
     const window = background.Window.window
@@ -117,6 +121,17 @@ T.Menu {
   background: Item {
     implicitWidth: 159 + 2 * control.shadowMargin
     implicitHeight: 19 + 2 * control.shadowMargin
+
+    // On Wayland the menu opens at the bottom left of its parent, with the
+    // window there, not the panel inside its shadow room.  Qt reads the
+    // offset when it shows the window, right after the menu moves into it.
+    // Qt 6.11.1 to 6.11.3 do not know the offset: the panel is off by it.
+    Window.onWindowChanged: {
+      const window = Window.window
+      if (control.windowMargin > 0 && window
+          && (!control.parent || window !== control.parent.Window.window))
+        WindowEffects.setPopupOffset(window, -control.windowMargin, -control.windowMargin)
+    }
 
     Item {
       id: shadow
