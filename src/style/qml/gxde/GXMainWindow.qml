@@ -49,6 +49,9 @@ ApplicationWindow {
   // blurActive).  Off by default; menus blur either way.
   property bool enableBlurWindow: false
 
+  // Without it there is no maximize button, and double clicking the title bar
+  // does nothing.
+  property bool maximizable: true
   property bool enableSystemResize: true
   // Dragging empty places of the content moves the window, like DTK2's
   // enableSystemMove.  Off by default: only the title bar moves it.
@@ -118,7 +121,8 @@ ApplicationWindow {
   }
 
   flags: Qt.Window | Qt.FramelessWindowHint | Qt.WindowTitleHint | Qt.WindowSystemMenuHint
-         | Qt.WindowMinimizeButtonHint | Qt.WindowMaximizeButtonHint | Qt.WindowCloseButtonHint
+         | Qt.WindowMinimizeButtonHint | Qt.WindowCloseButtonHint
+         | (maximizable ? Qt.WindowMaximizeButtonHint : 0)
   color: "transparent"
   title: Qt.application.displayName
 
@@ -364,6 +368,7 @@ ApplicationWindow {
 
         width: parent.width
         targetWindow: window
+        maximizeVisible: window.maximizable
         aboutVisible: window.aboutActionVisible
         quitVisible: window.quitActionVisible
         backgroundVisible: window.backgroundActionVisible

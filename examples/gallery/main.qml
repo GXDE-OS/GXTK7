@@ -458,6 +458,14 @@ GXMainWindow {
             }
 
             Button {
+              text: qsTr("Open Tabbed Window")
+              onClicked: {
+                tabbedWindow.show()
+                tabbedWindow.requestActivate()
+              }
+            }
+
+            Button {
               id: tipButton
               text: qsTr("Hover Me")
               ToolTip.visible: hovered
@@ -598,6 +606,53 @@ GXMainWindow {
 
   // The settings dialog, with one option of each kind.  The values are kept
   // in the settings file of the gallery.
+  GXTabbedWindow {
+    id: tabbedWindow
+
+    width: 856
+    height: 696
+    minimumWidth: 560 + frameMarginLeft + frameMarginRight
+    minimumHeight: 480 + frameMarginTop + frameMarginBottom
+    title: qsTr("Tabbed Window")
+    titlebar.iconName: "preferences-desktop-wallpaper"
+    maximizable: maximizableSwitch.checked
+    quitActionVisible: false
+
+    Page {
+      title: qsTr("Wallpaper")
+
+      RowLayout {
+        anchors.centerIn: parent
+        spacing: 8
+
+        Label {
+          text: qsTr("Can be maximized")
+        }
+
+        Switch {
+          id: maximizableSwitch
+        }
+      }
+    }
+
+    Page {
+      title: qsTr("Lock Screen")
+
+      Label {
+        anchors.centerIn: parent
+        text: qsTr("The pages slide along with the tabs.")
+      }
+    }
+
+    Page {
+      title: qsTr("Screensaver")
+
+      BusyIndicator {
+        anchors.centerIn: parent
+      }
+    }
+  }
+
   GXSettingsDialog {
     id: settingsDialog
 

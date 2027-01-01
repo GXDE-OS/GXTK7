@@ -42,6 +42,9 @@ T.Control {
   property bool autoHideOnFullscreen: false
 
   property int disableFlags: 0
+  // Hides the maximize button on every platform; on X11 the window flags
+  // alone do not.
+  property bool maximizeVisible: true
 
   property T.Menu menu: null
 
@@ -485,7 +488,7 @@ T.Control {
         height: parent.height
         name: control.maximized ? "unmaximize" : "maximize"
         visible: ((priv.flags & Qt.WindowMaximizeButtonHint) || priv.forceShow)
-                 && !priv.forceHide && priv.resizable
+                 && !priv.forceHide && priv.resizable && control.maximizeVisible
         enabled: !(control.disableFlags & Qt.WindowMaximizeButtonHint)
         onClicked: control.toggleWindowState()
       }

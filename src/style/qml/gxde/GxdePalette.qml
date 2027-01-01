@@ -92,6 +92,10 @@ QtObject {
   readonly property color tabSelectedText: "#2ca7f8"
   readonly property color tabDisabledText: "#949494"
 
+  readonly property color modeTabTrack: Qt.alpha(text, 0.04)
+  readonly property color modeTabHover: Qt.alpha(text, 0.04)
+  readonly property color modeTabText: Qt.alpha(text, 0.8)
+
   readonly property color switchOff: Qt.rgba(207 / 255, 214 / 255, 230 / 255, 1)
   readonly property color switchOn: Qt.rgba(44 / 255, 167 / 255, 248 / 255, 1)
 

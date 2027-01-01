@@ -137,8 +137,10 @@ set(GXDE_STYLE_QML_FILES
   ${GXDE_STYLE_QML_DIR}/GXFileView.qml
   ${GXDE_STYLE_QML_DIR}/GroupBox.qml
   ${GXDE_STYLE_QML_DIR}/GXMainWindow.qml
+  ${GXDE_STYLE_QML_DIR}/GXModeTabBar.qml
   ${GXDE_STYLE_QML_DIR}/GXSettingsDialog.qml
   ${GXDE_STYLE_QML_DIR}/GXSideBar.qml
+  ${GXDE_STYLE_QML_DIR}/GXTabbedWindow.qml
   ${GXDE_STYLE_QML_DIR}/GXTitleBar.qml
   ${GXDE_STYLE_QML_DIR}/GxdePalette.qml
   ${GXDE_STYLE_QML_DIR}/ImageButton.qml
@@ -173,6 +175,7 @@ set(GXDE_STYLE_QML_FILES
   ${GXDE_STYLE_QML_DIR}/impl/SettingsButtonGroup.qml
   ${GXDE_STYLE_QML_DIR}/impl/SettingsNavigation.qml
   ${GXDE_STYLE_QML_DIR}/impl/ShortcutEdit.qml
+  ${GXDE_STYLE_QML_DIR}/impl/SlidingPages.qml
   ${GXDE_STYLE_QML_DIR}/impl/TitleBarButton.qml
   ${GXDE_STYLE_QML_DIR}/impl/ToolBarButton.qml
   ${GXDE_STYLE_QML_DIR}/impl/WheelScroller.qml
@@ -206,6 +209,7 @@ set_source_files_properties(
   ${GXDE_STYLE_QML_DIR}/impl/SettingsButtonGroup.qml
   ${GXDE_STYLE_QML_DIR}/impl/SettingsNavigation.qml
   ${GXDE_STYLE_QML_DIR}/impl/ShortcutEdit.qml
+  ${GXDE_STYLE_QML_DIR}/impl/SlidingPages.qml
   ${GXDE_STYLE_QML_DIR}/impl/TitleBarButton.qml
   ${GXDE_STYLE_QML_DIR}/impl/ToolBarButton.qml
   PROPERTIES QT_QML_INTERNAL_TYPE TRUE

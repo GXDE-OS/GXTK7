@@ -257,6 +257,10 @@ From the file manager ([gxde-file-manager](https://gitee.com/GXDE-OS/gxde-file-m
 - [X] `GXFileToolBar`, its tool bar.
 - [X] `GXCrumbBar`, its crumb bar.
 
+From the wallpaper chooser ([gxde-wallpaper-chooser](https://github.com/GXDE-OS/gxde-wallpaper-chooser)):
+- [X] `GXTabbedWindow`, its main window with the page tabs in the title bar
+- [X] `GXModeTabBar`, those tabs, with the sliding highlight
+
 
 
 <!-- CONTRIBUTING -->
