@@ -1,3 +1,12 @@
+gxtk7 (0.1.5-1) UNRELEASED; urgency=medium
+
+  * Fixed Wayland menu popups margin under Qt 6.12.
+  * Added shared menu entry translations.
+  * Added window border decoration.
+  * Matched DTK2-styled about menu style.
+
+ -- CharOfString <root@charofstring.cc>  Thu, 31 Dec 2026 18:25:49 -0600
+
 gxtk7 (0.1.4-7) UNRELEASED; urgency=medium
 
   * Fixed Wayland menu popups opening offset from their anchor.
