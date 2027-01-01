@@ -96,7 +96,8 @@ QtObject {
   readonly property color switchOn: Qt.rgba(44 / 255, 167 / 255, 248 / 255, 1)
 
   readonly property color dialogBackground: dark ? Qt.rgba(30 / 255, 31 / 255, 35 / 255, 1) : "#ffffff"
-  readonly property color dialogBorder: dark ? Qt.rgba(1, 1, 1, 0.06) : Qt.rgba(0, 0, 0, 0.08)
+  // As dark as DTK dialogs draw it on Wayland, over what the theme says.
+  readonly property color dialogBorder: dark ? Qt.rgba(1, 1, 1, 64 / 255) : Qt.rgba(0, 0, 0, 64 / 255)
   readonly property color dialogTitle: dark ? "#f0f0f0" : "#000000"
   readonly property color dialogMessage: dark ? "#b8b8b8" : "#444444"
   readonly property color dialogActionBorder: dark ? Qt.rgba(1, 1, 1, 0.06) : Qt.rgba(0, 0, 0, 0.06)

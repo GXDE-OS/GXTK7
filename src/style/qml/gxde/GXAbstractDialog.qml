@@ -30,8 +30,8 @@ import QtQuick.Controls.Gxde
 // border over it and a shadow around it.  Where the platform can, what is
 // behind the window shows blurred through it.  On Wayland the compositor is
 // told that the room for the shadow is not part of the window; where it
-// draws the frame of the window, as Treeland does, it rounds and outlines
-// the frame by the radius it is given, but leaves the shadow to the dialog.
+// draws the frame of the window, as Treeland does, it rounds the frame by
+// the radius it is given, but leaves the shadow and border to the dialog.
 //
 //   GXAbstractDialog {
 //     frameWidth: 400
@@ -231,10 +231,8 @@ Window {
         anchors.fill: parent
       }
 
-      // The border over the content, which may then go to the edges.
       Rectangle {
         anchors.fill: parent
-        visible: !dialogPriv.compositorFrame
         radius: dialogPriv.radius
         color: "transparent"
         border.width: 1

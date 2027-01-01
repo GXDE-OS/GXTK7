@@ -23,6 +23,17 @@ target_include_directories(gxde_gallery
     ${CMAKE_SOURCE_DIR}
 )
 
+# The version of the package, for the about dialog.
+file(STRINGS ${CMAKE_SOURCE_DIR}/debian/changelog GXTK7_CHANGELOG_TOP LIMIT_COUNT 1)
+string(REGEX REPLACE "^[^(]*\\(([^)]*)\\).*$" "\\1" GXTK7_VERSION "${GXTK7_CHANGELOG_TOP}")
+set_property(DIRECTORY APPEND PROPERTY
+  CMAKE_CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/debian/changelog
+)
+target_compile_definitions(gxde_gallery
+  PRIVATE
+    GXTK7_VERSION="${GXTK7_VERSION}"
+)
+
 target_link_libraries(gxde_gallery
   PRIVATE
     gxde_style_plugin

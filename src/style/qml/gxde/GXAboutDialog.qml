@@ -17,11 +17,10 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Templates as T
 import QtQuick.Controls.impl
 import QtQuick.Controls.Gxde
 
-Dialog {
+GXAbstractDialog {
   id: control
 
   property string productName: Qt.application.displayName || Qt.application.name
@@ -37,8 +36,9 @@ Dialog {
   property url companyLogo: Qt.resolvedUrl("assets/common/gxde_logo.png")
   property string websiteName: "www.gxde.top"
   property string websiteLink: "https://www.gxde.top"
-  property string acknowledgementLink
-  property bool acknowledgementVisible: acknowledgementLink !== ""
+  // Shown by default, as in DTK; a program with a page of its own sets it.
+  property string acknowledgementLink: websiteLink
+  property bool acknowledgementVisible: true
 
   // Opens the links in the browser by default.  Set openLinks to false to
   // handle linkActivated alone.
@@ -61,30 +61,16 @@ Dialog {
         .arg(link).arg(linkColor).arg(name)
   }
 
-  anchors.centerIn: T.Overlay.overlay
-  width: 400
-  modal: true
-  closePolicy: T.Popup.CloseOnEscape
-  leftPadding: 11
-  rightPadding: 11
-  topPadding: 0
-  bottomPadding: 10
+  title: productName
+  frameWidth: 400
+  frameHeight: Math.ceil(content.y + content.implicitHeight + 10)
 
-  header: Item {
-    // As high as the title bar button it had, which the layout below was
-    // laid out from.
-    implicitHeight: 40
+  ColumnLayout {
+    id: content
 
-    DialogCloseButton {
-      anchors.right: parent.right
-      anchors.rightMargin: 1
-      anchors.top: parent.top
-      anchors.topMargin: 1
-      onClicked: control.close()
-    }
-  }
-
-  contentItem: ColumnLayout {
+    x: 11
+    y: 33
+    width: parent.width - 22
     spacing: 0
 
     IconImage {
@@ -102,6 +88,7 @@ Dialog {
       Layout.topMargin: 3
       text: control.productName
       visible: text !== ""
+      font.family: control.font.family
       font.pixelSize: 18
       color: control.dark ? "#f0f0f0" : GxdePalette.text
     }
@@ -111,6 +98,7 @@ Dialog {
       Layout.topMargin: 6
       text: control.version
       visible: text !== ""
+      font.family: control.font.family
       font.pixelSize: 12
       color: control.dark ? "#999999" : "#666666"
     }
@@ -147,11 +135,20 @@ Dialog {
     }
   }
 
+  DialogCloseButton {
+    anchors.right: parent.right
+    anchors.rightMargin: 1
+    anchors.top: parent.top
+    anchors.topMargin: 1
+    onClicked: control.close()
+  }
+
   component LinkLabel: Text {
     Layout.alignment: Qt.AlignHCenter
     verticalAlignment: Text.AlignVCenter
     // Rich text, as styled text always underlines links.
     textFormat: Text.RichText
+    font.family: control.font.family
     font.pixelSize: 13
     color: control.linkColor
     onLinkActivated: link => control.activateLink(link)
@@ -167,6 +164,7 @@ Dialog {
     wrapMode: Text.Wrap
     textFormat: Text.StyledText
     visible: text !== ""
+    font.family: control.font.family
     font.pixelSize: 11
     color: control.dark ? "#c0c0c0" : "#1A1A1A"
     linkColor: control.linkColor

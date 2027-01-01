@@ -27,9 +27,14 @@ ApplicationWindow {
   default property alias content: body.data
 
   // DMainWindow's defaults on DXcb.
+  // On FlakeWM the radius of its theme is used instead.
   property int windowRadius: 12
+  // The border is drawn on X11, and on FlakeWM; not on other Wayland
+  // compositors.
   property int borderWidth: 1
-  property color borderColor: Qt.rgba(0, 0, 0, 28 / 255)
+  // Darker than the 28 of DMainWindow, whose border is over its shadow; this
+  // one is over the window, and looks the same.
+  property color borderColor: Qt.rgba(0, 0, 0, 56 / 255)
   property int shadowRadius: 28
   property point shadowOffset: Qt.point(0, 8)
   property color activeShadowColor: Qt.rgba(0, 0, 0, 0.6)
@@ -100,6 +105,9 @@ ApplicationWindow {
       return
     if (WindowEffects.setNoTitleBar(window, true))
       priv.compositorFrame = true
+    priv.compositorRadius = WindowEffects.compositorRadius()
+    if (priv.compositorFrame && priv.radiusKnown)
+      WindowEffects.setWindowRadius(window, priv.compositorRadius)
     if (blurActive) {
       WindowEffects.setBlurBehind(window, frameRect, priv.radius)
       priv.blurSent = true
@@ -137,7 +145,16 @@ ApplicationWindow {
       readonly property bool decorated: compositing && !compositorFrame
                                         && window.visibility !== Window.Maximized
                                         && window.visibility !== Window.FullScreen
-      readonly property int radius: decorated ? window.windowRadius : 0
+      property int compositorRadius: -1
+      readonly property bool radiusKnown: compositorRadius >= 0
+      readonly property bool wayland: Qt.platform.pluginName.startsWith("wayland")
+      readonly property bool matchesFrame: compositorFrame && radiusKnown
+                                           && window.visibility !== Window.Maximized
+                                           && window.visibility !== Window.FullScreen
+      readonly property int radius: decorated ? window.windowRadius
+                                  : matchesFrame ? compositorRadius : 0
+      readonly property bool bordered: wayland ? radiusKnown && (decorated || matchesFrame)
+                                               : decorated
       readonly property bool resizable: window.minimumWidth !== window.maximumWidth
                                         || window.minimumHeight !== window.maximumHeight
 
@@ -384,7 +401,7 @@ ApplicationWindow {
       color: "transparent"
       border.width: window.borderWidth
       border.color: window.borderColor
-      visible: priv.decorated && window.borderWidth > 0
+      visible: priv.bordered && window.borderWidth > 0
     },
 
     MouseArea {

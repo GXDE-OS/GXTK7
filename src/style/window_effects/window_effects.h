@@ -119,6 +119,14 @@ class WindowEffects : public QObject {
                                     int right, int bottom);
 
   /**
+   * @brief The radius the compositor rounds window shadows by.
+   *
+   * Only FlakeWM tells it, on the session bus.
+   * @return The radius in logical pixels, or -1 when it is not known.
+   */
+  Q_INVOKABLE int compositorRadius() const;  // NOLINT
+
+  /**
    * @brief Whether Qt leaves negative insets out of popup windows.
    *
    * Qt does so on Wayland since 6.11.1.  A shadow drawn in the insets is

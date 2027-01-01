@@ -17,6 +17,9 @@
 
 #include <bernese/window_effects.h>
 
+#include <QDBusConnection>
+#include <QDBusMessage>
+#include <QDBusReply>
 #include <QGuiApplication>
 #include <QLibraryInfo>
 #include <QMargins>
@@ -87,6 +90,25 @@ bool WindowEffects::setWindowMargins(QWindow* window, int left,  // NOLINT
   Q_UNUSED(bottom)
   return false;
 #endif
+}
+
+int WindowEffects::compositorRadius() const {  // NOLINT
+  if (!QGuiApplication::platformName().startsWith(QLatin1String("wayland"))) {
+    return -1;
+  }
+
+  QDBusMessage call = QDBusMessage::createMethodCall(
+      QStringLiteral("top.gxde.Wlcom"),
+      QStringLiteral("/top/gxde/Wlcom/WindowCorner"),
+      QStringLiteral("top.gxde.Wlcom.WindowCorner"),
+      QStringLiteral("GetCornerRadius"));
+  call.setAutoStartService(false);
+  
+  // This runs as the window is shown, so do not hold it up for long.
+  constexpr int kTimeoutMs = 300;
+  const QDBusReply<int> reply =
+      QDBusConnection::sessionBus().call(call, QDBus::Block, kTimeoutMs);
+  return reply.isValid() ? reply.value() : -1;
 }
 
 bool WindowEffects::popupIgnoresInsets() const {  // NOLINT

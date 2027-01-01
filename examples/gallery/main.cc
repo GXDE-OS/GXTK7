@@ -24,6 +24,7 @@ int main(int argc, char** argv) {
   QGuiApplication app(argc, argv);
   QGuiApplication::setOrganizationName("GXDE");
   QGuiApplication::setApplicationName("gxde-quick-gallery");
+  QGuiApplication::setApplicationVersion(GXTK7_VERSION);
 
   // Custom styles are named by their full module URI; only Qt's own styles
   // resolve from a short name.
