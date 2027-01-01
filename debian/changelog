@@ -1,3 +1,9 @@
+gxtk7 (0.1.6-1) UNRELEASED; urgency=medium
+
+  * Added wallpaper chooser styled tab bar.
+
+ -- CharOfString <root@charofstring.cc>  Thu, 31 Dec 2026 20:57:51 -0600
+
 gxtk7 (0.1.5-1) UNRELEASED; urgency=medium
 
   * Fixed Wayland menu popups margin under Qt 6.12.
