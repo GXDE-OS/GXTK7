@@ -143,14 +143,14 @@ For more, please refer to the [widget gallery example](./examples/gallery/) and 
 - [ ] `GXApplicationSettings`
 - [ ] `GXArrowButton`
 - [ ] `GXArrowLineExpand`
-- [ ] `GXPlatformWindowHandle`
+- [X] `GXPlatformWindowHandle`
 - [ ] `GXArrowRectangle`
 - [ ] `GXBackgroundGroup`
 - [ ] `GXBaseButton`
 - [ ] `GXBoxWidget`
 - [ ] `GXBaseExpand`
 - [ ] `GXBaseLine`
-- [ ] `GXBlurEffectWidget`
+- [X] `GXBlurEffectWidget`
 - [ ] `GXBlurSurface`
 - [ ] `GXTitlebar`
 - [ ] `GXBorderlessWidget`
@@ -169,7 +169,7 @@ For more, please refer to the [widget gallery example](./examples/gallery/) and 
 - [X] `GXDialog`
 - [ ] `GXDocumentTabBar`
 - [ ] `GXExpandGroup`
-- [ ] `GXFileChooserEdit`
+- [X] `GXFileChooserEdit`
 - [ ] `GXFileDialog`
 - [ ] `GXTypographyLabel`
 - [ ] `GXFloatingMessage`
@@ -190,7 +190,7 @@ For more, please refer to the [widget gallery example](./examples/gallery/) and 
 - [ ] `GXIpv4LineEdit`
 - [ ] `GXLabel`
 - [ ] `GXStyleOptionLineEdit`
-- [ ] `GXLineEdit`
+- [X] `GXLineEdit`
 - [ ] `GXLinkButton`
 - [ ] `GXVariantListModel`
 - [ ] `GXListView`
@@ -214,7 +214,7 @@ For more, please refer to the [widget gallery example](./examples/gallery/) and 
 - [ ] `GXSegmentedControl`
 - [ ] `GXSeparatorHorizontal`
 - [ ] `GXSeparatorVertical`
-- [ ] `GXSettingsWidgetFactory`
+- [X] `GXSettingsWidgetFactory`
 - [X] `GXSettingsDialog`
 - [ ] `GXSettingsOption`
 - [ ] `GXShortcutEditLabel`
@@ -244,7 +244,7 @@ For more, please refer to the [widget gallery example](./examples/gallery/) and 
 - [ ] `GXSectionTitle`
 - [ ] `GXVideoWidget`
 - [ ] `GXWaterProgress`
-- [ ] `GXWindowCloseButton`
+- [X] `GXWindowCloseButton`
 - [ ] `GXWindowGroupLeader`
 - [ ] `GXWindowMaxButton`
 - [ ] `GXWindowMinButton`

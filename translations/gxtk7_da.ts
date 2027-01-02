@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Gendan standarder</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Åbn mappe</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Ugyldig mappe</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Du har ikke tilladelse til at håndtere denne mappe</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

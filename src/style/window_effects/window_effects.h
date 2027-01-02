@@ -20,7 +20,9 @@
 
 #include <QtQmlIntegration/qqmlintegration.h>
 
+#include <QHash>
 #include <QObject>
+#include <QRect>
 #include <QRectF>
 #include <QWindow>
 
@@ -53,6 +55,8 @@ class WindowEffects : public QObject {
   /**
    * @brief Do a behind window blue.
    *
+   * The areas of setBlurArea() are kept.
+   *
    * @note On Wayland, call this again after each show.
    * @param window The window, may be null.
    * @param area Area in logical pixels in the window.
@@ -63,7 +67,33 @@ class WindowEffects : public QObject {
                                  int radius);
 
   /**
-   * @brief Removes the blur from a window.
+   * @brief Blurs what is behind a part of a window, such as a panel.
+   *
+   * A window can have many such areas, one for each owner, besides the one
+   * of setBlurBehind().
+   *
+   * @note On Wayland, call this again after each show.
+   * @note The corners of all the areas of a window are rounded by the
+   *       largest of their radii.
+   * @param window The window, may be null.
+   * @param owner What the area belongs to; it replaces its former area.
+   * @param area Area in logical pixels in the window.
+   * @param radius Corner radius of the area in logical pixels.
+   * @return True when the blur was sent.
+   */
+  Q_INVOKABLE bool setBlurArea(QWindow* window, QObject* owner,  // NOLINT
+                               const QRectF& area, int radius);
+
+  /**
+   * @brief Removes the area of an owner set by setBlurArea().
+   * @param window The window, may be null.
+   * @param owner What the area belongs to.
+   * @return True when the change was sent.
+   */
+  Q_INVOKABLE bool removeBlurArea(QWindow* window, QObject* owner);  // NOLINT
+
+  /**
+   * @brief Removes the blur of setBlurBehind() from a window.
    * @param window The window, may be null.
    * @return True when the blur was removed.
    */
@@ -147,6 +177,19 @@ class WindowEffects : public QObject {
    * @param y Offset down, in logical pixels.
    */
   Q_INVOKABLE void setPopupOffset(QWindow* window, int x, int y);  // NOLINT
+
+ private:
+  struct BlurArea {
+    QRect rect;
+    int radius = 0;
+  };
+
+  // Sends all the areas of a window, or removes the blur without any.
+  bool SendBlur(QWindow* window);
+
+  // By the window, and by the owner, which is the window itself for the area
+  // of setBlurBehind().
+  QHash<QObject*, QHash<QObject*, BlurArea>> blur_areas_;
 };
 
 }  // namespace gxde

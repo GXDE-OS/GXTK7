@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Återställ standardinställningar</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Öppna mapp</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Ogiltig mapp</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Du har inte behörighet att använda denna mapp</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

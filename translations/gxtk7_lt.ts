@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Atkurti numatytuosius</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Atverti aplanką</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Neteisingas aplankas</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Jūs neturite leidimo dirbti su šiuo aplanku</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

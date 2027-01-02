@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation type="unfinished">Endurheimta sjálfgefið</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation type="unfinished">Opna möppu</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation type="unfinished">Ógild mappa</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation type="unfinished">Þú hefur ekki heimild til að nota þessa möppu</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

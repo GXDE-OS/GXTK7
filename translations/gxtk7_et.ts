@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Taasta vaikeväärtused</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation type="unfinished">Ava kaust</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation type="unfinished">Vigane kaust</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation type="unfinished">Sul pole õigust seda kausta kasutada</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

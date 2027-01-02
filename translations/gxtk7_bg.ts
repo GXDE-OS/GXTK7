@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Възстановяване на настройките</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Отваряне на папка</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Невалидна папка</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Нямата права да работите в тази папка</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation type="unfinished">இயல்புநிலைகளை மீட்டமை</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation type="unfinished">கோப்புறையைத் திற</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation type="unfinished">தவறான கோப்புறை</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation type="unfinished">இந்தக் கோப்புறையைப் பயன்படுத்த உங்களுக்கு அனுமதி இல்லை</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation type="unfinished">Aisig na bun-roghainnean</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation type="unfinished">Fosgail pasgan</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation type="unfinished">Pasgan mì-dhligheach</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation type="unfinished">Chan eil cead agad am pasgan seo a chleachdadh</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

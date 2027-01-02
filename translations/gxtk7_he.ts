@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>שחזר ברירת מחדל</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>פתח תיקייה</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>תיקייה לא חוקית</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>אין לך הרשאה לפעול על התיקייה הזו</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Відновити значення за замовчуванням</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Відкрити теку</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Недійсна тека</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Ви не маєте права керувати цією текою</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

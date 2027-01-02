@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Przywróć domyślne</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Otwórz katalog</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Nieprawidłowy katalog</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Nie masz uprawnień do działań na tym katalogu</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

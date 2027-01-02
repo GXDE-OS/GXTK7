@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation type="unfinished">Бастапқы баптауларды қалпына келтіру</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation type="unfinished">Буманы ашу</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation type="unfinished">Жарамсыз бума</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation type="unfinished">Бұл бумамен жұмыс істеуге рұқсатыңыз жоқ</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

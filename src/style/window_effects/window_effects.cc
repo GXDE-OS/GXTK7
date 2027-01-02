@@ -17,11 +17,14 @@
 
 #include <bernese/window_effects.h>
 
+#include <algorithm>
+
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusReply>
 #include <QGuiApplication>
 #include <QLibraryInfo>
+#include <QList>
 #include <QMargins>
 #include <QRect>
 #include <QVersionNumber>
@@ -40,12 +43,52 @@ bool WindowEffects::isBlurSupported() const {  // NOLINT
 
 bool WindowEffects::setBlurBehind(QWindow* window,  // NOLINT
                                   const QRectF& area, int radius) {
-  return bernese::window_effects::SetBlurBehind(
-      window, {area.toAlignedRect()}, radius);
+  return setBlurArea(window, window, area, radius);
+}
+
+bool WindowEffects::setBlurArea(QWindow* window, QObject* owner,  // NOLINT
+                                const QRectF& area, int radius) {
+  if (window == nullptr || owner == nullptr) {
+    return false;
+  }
+
+  if (!blur_areas_.contains(window)) {
+    connect(window, &QObject::destroyed, this,
+            [this](QObject* object) { blur_areas_.remove(object); });
+  }
+
+  blur_areas_[window][owner] = {area.toAlignedRect(), radius};
+  return SendBlur(window);
+}
+
+bool WindowEffects::removeBlurArea(QWindow* window,  // NOLINT
+                                   QObject* owner) {
+  const auto areas = blur_areas_.find(window);
+  if (areas == blur_areas_.end() || !areas->remove(owner)) {
+    return false;
+  }
+
+  return SendBlur(window);
+}
+
+bool WindowEffects::SendBlur(QWindow* window) {
+  QList<QRect> rects;
+  int radius = 0;
+  for (const BlurArea& area : blur_areas_.value(window)) {
+    rects.append(area.rect);
+    radius = std::max(radius, area.radius);
+  }
+
+  // No areas would mean the whole window.
+  if (rects.isEmpty()) {
+    return bernese::window_effects::ClearBlurBehind(window);
+  }
+
+  return bernese::window_effects::SetBlurBehind(window, rects, radius);
 }
 
 bool WindowEffects::clearBlurBehind(QWindow* window) {  // NOLINT
-  return bernese::window_effects::ClearBlurBehind(window);
+  return removeBlurArea(window, window);
 }
 
 bool WindowEffects::hasCompositing() const {  // NOLINT

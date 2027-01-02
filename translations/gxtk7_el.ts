@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Ανάκτηση Προεπιλογών</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Άνοιγμα φακέλου</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Μη έγκυρος φάκελος</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Δεν έχετε άδεια να λειτουργήσετε αυτόν τον φάκελο</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

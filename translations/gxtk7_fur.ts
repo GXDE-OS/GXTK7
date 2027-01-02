@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation type="unfinished">Ripristine predefinîts</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation type="unfinished">Vierç cartele</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation type="unfinished">Cartele no valide</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation type="unfinished">No tu âs i permès par doprâ cheste cartele</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

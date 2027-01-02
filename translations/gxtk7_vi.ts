@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Khôi phục giá trị mặc định</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Mở thư mục</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Thư mục không hợp lệ</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Bạn không có quyền thực hiện thao tác trên thư mục này</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

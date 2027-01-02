@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>기본값 복원</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>폴더 열기</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>잘못된 폴더</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>이 폴더를 조작할 수 있는 권한이 없습니다</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

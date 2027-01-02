@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Restaurar predefinidos</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation type="unfinished">Abrir cartafol</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation type="unfinished">O cartafol non é válido</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation type="unfinished">Non ten permisos para usar este cartafol</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

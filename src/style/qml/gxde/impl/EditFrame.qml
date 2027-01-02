@@ -20,6 +20,8 @@ import QtQuick.Controls.Gxde
 
 Rectangle {
   required property Item target
+  // Draws the frame in orange, for a wrong text.
+  property bool alert: false
 
   implicitWidth: 110
   implicitHeight: 24
@@ -29,7 +31,15 @@ Rectangle {
        : target.activeFocus ? GxdePalette.editFocusBackground
        : GxdePalette.editBackground
   border.width: 1
-  border.color: !target.enabled ? GxdePalette.editDisabledBorder
-              : target.activeFocus ? GxdePalette.editFocusBorder
-              : GxdePalette.editBorder
+  border.color: {
+    if (!target.enabled) {
+      return GxdePalette.editDisabledBorder
+    } else if (alert) {
+      return GxdePalette.editAlertBorder
+    } else if (target.activeFocus) {
+      return GxdePalette.editFocusBorder
+    }
+
+    return GxdePalette.editBorder
+  }
 }

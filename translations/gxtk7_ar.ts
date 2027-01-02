@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>استعادة الإعدادت الإفتراضية</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>فتح مجلد</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>مجلد غير صالح</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>ليس لديك إذن لتنفيذ عملية في هذا المجلد</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

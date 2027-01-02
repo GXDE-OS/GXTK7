@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>デフォルトに戻す</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>フォルダを開く</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>無効なフォルダ</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>このフォルダを操作する権限がありません</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

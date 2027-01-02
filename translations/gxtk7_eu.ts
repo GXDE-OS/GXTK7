@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Leheneratu lehenetsiak</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation type="unfinished">Ireki karpeta</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation type="unfinished">Karpeta baliogabea</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation type="unfinished">Ez duzu karpeta hau erabiltzeko baimenik</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

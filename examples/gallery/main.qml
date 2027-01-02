@@ -114,6 +114,9 @@ GXMainWindow {
     TabButton {
       text: qsTr("Files")
     }
+    TabButton {
+      text: qsTr("Blur && Windows")
+    }
   }
 
   StackLayout {
@@ -315,6 +318,42 @@ GXMainWindow {
               Layout.fillWidth: true
               Layout.preferredHeight: 80
               placeholderText: qsTr("Multi-line description or notes")
+            }
+          }
+        }
+
+        GroupBox {
+          title: qsTr("Line Edits")
+          Layout.fillWidth: true
+
+          ColumnLayout {
+            anchors.fill: parent
+            spacing: 10
+
+            GXLineEdit {
+              Layout.fillWidth: true
+              clearButtonEnabled: true
+              placeholderText: qsTr("A file name; try typing a slash")
+              onTextEdited: {
+                alert = text.includes("/")
+                if (alert) {
+                  showAlertMessage(qsTr("A file name cannot have a slash"))
+                } else {
+                  hideAlertMessage()
+                }
+              }
+            }
+
+            GXFileChooserEdit {
+              Layout.fillWidth: true
+              placeholderText: qsTr("Choose a file")
+            }
+
+            GXFileChooserEdit {
+              Layout.fillWidth: true
+              fileMode: GXFileChooserEdit.Directory
+              readOnly: false
+              placeholderText: qsTr("Choose a folder, or type its path; try /root")
             }
           }
         }
@@ -602,6 +641,128 @@ GXMainWindow {
         }
       }
     }
+
+    ColumnLayout {
+      spacing: 12
+      Item {
+        Layout.fillWidth: true
+        Layout.fillHeight: true
+        clip: true
+
+        Flickable {
+          id: blurPage
+
+          anchors.fill: parent
+          contentWidth: width
+          contentHeight: stripes.height
+
+          Column {
+            id: stripes
+
+            width: blurPage.width
+
+            Repeater {
+              model: 40
+
+              delegate: Rectangle {
+                id: stripe
+
+                required property int index
+
+                width: stripes.width
+                height: 32
+                color: Qt.hsla((index * 0.07) % 1, 0.65, 0.6, 1)
+
+                Label {
+                  anchors.centerIn: parent
+                  text: qsTr("Scroll me under the bar: line %1").arg(stripe.index + 1)
+                  color: "#ffffff"
+                }
+              }
+            }
+          }
+        }
+
+        GXBlurEffectWidget {
+          anchors.left: parent.left
+          anchors.right: parent.right
+          anchors.bottom: parent.bottom
+          height: 60
+          sourceItem: blurPage
+          radius: blurRadius.value
+
+          RowLayout {
+            anchors.fill: parent
+            anchors.margins: 12
+            spacing: 12
+
+            Label {
+              text: qsTr("Blur radius")
+            }
+
+            Slider {
+              id: blurRadius
+              Layout.fillWidth: true
+              from: 0
+              to: 64
+              value: 20
+            }
+
+            Button {
+              text: qsTr("Show Message")
+              onClicked: {
+                blurMessage.visible = true
+                blurMessageTimer.restart()
+              }
+            }
+          }
+        }
+
+        GXBlurEffectWidget {
+          id: blurMessage
+
+          x: 20
+          y: 20
+          width: blurMessageText.implicitWidth + 28
+          height: 30
+          visible: false
+          sourceItem: blurPage
+          blurRectRadius: 4
+
+          Label {
+            id: blurMessageText
+            anchors.centerIn: parent
+            text: qsTr("Screenshot saved")
+          }
+
+          Timer {
+            id: blurMessageTimer
+            interval: 2000
+            onTriggered: blurMessage.visible = false
+          }
+        }
+      }
+
+      RowLayout {
+        spacing: 10
+
+        Button {
+          text: qsTr("Plain Window")
+          onClicked: {
+            plainWindow.show()
+            GXWidgetUtil.moveToCenter(plainWindow)
+          }
+        }
+
+        Button {
+          text: qsTr("Blur Behind")
+          onClicked: {
+            blurWindow.show()
+            GXWidgetUtil.moveToCenter(blurWindow)
+          }
+        }
+      }
+    }
   }
 
   // The settings dialog, with one option of each kind.  The values are kept
@@ -653,8 +814,110 @@ GXMainWindow {
     }
   }
 
+  Component {
+    id: colorEditor
+
+    Row {
+      id: colorRow
+
+      required property var option
+      required property var dialog
+
+      height: 24
+      spacing: 8
+
+      Repeater {
+        model: ["#2ca7f8", "#ff8f00", "#e5484d", "#46a758"]
+
+        delegate: Rectangle {
+          id: swatch
+
+          required property string modelData
+
+          anchors.verticalCenter: parent.verticalCenter
+          width: 20
+          height: 20
+          radius: 10
+          color: modelData
+          border.width: colorRow.dialog.value(colorRow.option.key) === modelData ? 3 : 0
+          border.color: GxdePalette.text
+
+          TapHandler {
+            onTapped: colorRow.dialog.setValue(colorRow.option.key, swatch.modelData)
+          }
+        }
+      }
+    }
+  }
+
+  // A plain window in the frame of DTK's DPlatformWindowHandle.
+  Window {
+    id: plainWindow
+
+    width: 360 + handle.frameMarginLeft + handle.frameMarginRight
+    height: 220 + handle.frameMarginTop + handle.frameMarginBottom
+    title: qsTr("Plain Window")
+
+    GXPlatformWindowHandle {
+      id: handle
+
+      windowRadius: 8
+
+      GXWindowCloseButton {
+        anchors.right: parent.right
+        onClicked: plainWindow.close()
+      }
+
+      Label {
+        anchors.centerIn: parent
+        width: parent.width - 40
+        horizontalAlignment: Text.AlignHCenter
+        wrapMode: Text.Wrap
+        text: qsTr("A plain Window with a GXPlatformWindowHandle.\nDrag it anywhere, or resize it at its edges.")
+      }
+    }
+  }
+
+  // See-through, so that the desktop blurs what is behind it.
+  Window {
+    id: blurWindow
+
+    width: 320
+    height: 160
+    flags: Qt.Window | Qt.FramelessWindowHint
+    color: "transparent"
+    title: qsTr("Blur Behind")
+
+    GXBlurEffectWidget {
+      anchors.fill: parent
+      blendMode: GXBlurEffectWidget.BehindWindowBlend
+      blurRectRadius: 8
+
+      DragHandler {
+        target: null
+        onActiveChanged: {
+          if (active) {
+            blurWindow.startSystemMove()
+          }
+        }
+      }
+
+      GXWindowCloseButton {
+        anchors.right: parent.right
+        onClicked: blurWindow.close()
+      }
+
+      Label {
+        anchors.centerIn: parent
+        text: qsTr("The desktop blurs what is behind")
+      }
+    }
+  }
+
   GXSettingsDialog {
     id: settingsDialog
+
+    Component.onCompleted: widgetFactory.registerWidget("color", colorEditor)
 
     backend: Settings {
       category: "settings"
@@ -671,6 +934,8 @@ GXMainWindow {
           { key: "mode", name: qsTr("Default view:"), type: "combobox", default: "icon",
             items: { keys: ["icon", "list"], values: [qsTr("Icon"), qsTr("List")] } },
           { key: "icon_size", name: qsTr("Icon size:"), type: "slider", min: 0, max: 4, default: 1 },
+          { key: "save_to", name: qsTr("Save to:"), type: "selectableEdit", default: "~/Pictures" },
+          { key: "color", name: qsTr("Color:"), type: "color", default: "#2ca7f8" },
           { key: "columns", name: qsTr("Columns:"), type: "spinbutton", min: 1, max: 12, default: 4 },
           { key: "align", name: qsTr("Alignment:"), type: "buttongroup", items: ["L", "C", "R"], default: 0 }
         ]}

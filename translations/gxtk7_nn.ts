@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation type="unfinished">Bruk standardval</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation type="unfinished">Opna mappe</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation type="unfinished">Ugyldig mappe</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation type="unfinished">Du har ikkje løyve til å bruka denne mappa</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

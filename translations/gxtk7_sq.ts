@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Rikthe Parazgjedhjet</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Hap folder</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Dosje i pavlefshëm</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Ju nuk keni leje për të operuar këtë dosje</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

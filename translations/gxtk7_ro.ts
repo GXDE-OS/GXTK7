@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Restabilirea sătărilor de bază</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Deschide dosarul</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Dosar invalid</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Nu aveți permisiunea necesară pentru a efectua operațiuni în acest dosar</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Врати Подразумевано</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Отвори фасциклу</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Неисправна фасцикла</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Немате дозволу да користите ову фасциклу</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

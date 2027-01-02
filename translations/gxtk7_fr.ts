@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Réinitialiser</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Ouvrir un dossier</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Dossier non valide</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Vous n&apos;avez pas la permission d&apos;agir sur ce dossier</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

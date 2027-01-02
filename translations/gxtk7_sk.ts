@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Obnoviť predvolené nastavenia</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Otvoriť priečinok</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Neplatný priečinok</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Nemáte povolenie na používanie tohto priečinka</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Pulih Lalai</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Buka folder</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Folder tidak sah</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Anda tidak mendapat keizinan untuk mengoperasi folder ini</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

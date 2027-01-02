@@ -64,6 +64,8 @@ QtObject {
   readonly property color editBorder: dark ? "transparent" : Qt.rgba(0, 0, 0, 0.1)
   readonly property color editFocusBorder: dark ? Qt.rgba(43 / 255, 167 / 255, 248 / 255, 0.6) : "#2ca7f8"
   readonly property color editDisabledBorder: dark ? "transparent" : Qt.rgba(0, 0, 0, 0.04)
+  readonly property color editAlertBorder: "#ff8f00"
+  readonly property color editSeparator: dark ? Qt.rgba(0, 0, 0, 50 / 255) : Qt.rgba(0, 0, 0, 0.2)
   readonly property color spinBorder: dark ? "#000000" : Qt.rgba(0, 0, 0, 0.1)
   readonly property color spinFocusBorder: dark ? Qt.rgba(43 / 255, 167 / 255, 248 / 255, 0.6) : "#2ca7f8"
   readonly property color spinDisabledBorder: dark ? "#000000" : Qt.rgba(0, 0, 0, 0.04)

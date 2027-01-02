@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>পূর্বনির্ধারিত জিনিসে ফিরে যান</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>ফোল্ডার খুলুন</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>ফোল্ডারটি অবৈধ</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>আপনার কাছে এই ফোল্ডারটি পরিচালনা করার অনুমতি নেই</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

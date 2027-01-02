@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>بازیابی پیش فرض</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>باز کردن پوشه</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>پوشه نامعتبر</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>شما مجوز کار با  این پوشه را ندارید</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

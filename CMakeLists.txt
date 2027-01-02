@@ -79,6 +79,8 @@ qt_add_library(gxde_style_plugin SHARED
   src/style/theme_icon/theme_icon.h
   src/style/theme_icon/theme_icon.cc
   src/style/translations/translations.cc
+  src/style/widget_util/widget_util.h
+  src/style/widget_util/widget_util.cc
   src/style/window_agent/window_agent.h
   src/style/window_agent/window_agent.cc
   src/style/window_effects/window_effects.h
@@ -98,6 +100,7 @@ target_include_directories(gxde_style_plugin
     ${CMAKE_CURRENT_SOURCE_DIR}/src/style/key_sequence
     ${CMAKE_CURRENT_SOURCE_DIR}/src/style/main_window_background
     ${CMAKE_CURRENT_SOURCE_DIR}/src/style/theme_icon
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/style/widget_util
     ${CMAKE_CURRENT_SOURCE_DIR}/src/style/window_agent
     ${CMAKE_CURRENT_SOURCE_DIR}/src/style/window_effects
 )
@@ -131,17 +134,23 @@ set(GXDE_STYLE_QML_FILES
   ${GXDE_STYLE_QML_DIR}/Frame.qml
   ${GXDE_STYLE_QML_DIR}/GXAboutDialog.qml
   ${GXDE_STYLE_QML_DIR}/GXAbstractDialog.qml
+  ${GXDE_STYLE_QML_DIR}/GXBlurEffectWidget.qml
   ${GXDE_STYLE_QML_DIR}/GXCrumbBar.qml
   ${GXDE_STYLE_QML_DIR}/GXDialog.qml
+  ${GXDE_STYLE_QML_DIR}/GXFileChooserEdit.qml
   ${GXDE_STYLE_QML_DIR}/GXFileToolBar.qml
   ${GXDE_STYLE_QML_DIR}/GXFileView.qml
   ${GXDE_STYLE_QML_DIR}/GroupBox.qml
+  ${GXDE_STYLE_QML_DIR}/GXLineEdit.qml
   ${GXDE_STYLE_QML_DIR}/GXMainWindow.qml
   ${GXDE_STYLE_QML_DIR}/GXModeTabBar.qml
+  ${GXDE_STYLE_QML_DIR}/GXPlatformWindowHandle.qml
   ${GXDE_STYLE_QML_DIR}/GXSettingsDialog.qml
+  ${GXDE_STYLE_QML_DIR}/GXSettingsWidgetFactory.qml
   ${GXDE_STYLE_QML_DIR}/GXSideBar.qml
   ${GXDE_STYLE_QML_DIR}/GXTabbedWindow.qml
   ${GXDE_STYLE_QML_DIR}/GXTitleBar.qml
+  ${GXDE_STYLE_QML_DIR}/GXWindowCloseButton.qml
   ${GXDE_STYLE_QML_DIR}/GxdePalette.qml
   ${GXDE_STYLE_QML_DIR}/ImageButton.qml
   ${GXDE_STYLE_QML_DIR}/ItemDelegate.qml
@@ -179,6 +188,7 @@ set(GXDE_STYLE_QML_FILES
   ${GXDE_STYLE_QML_DIR}/impl/TitleBarButton.qml
   ${GXDE_STYLE_QML_DIR}/impl/ToolBarButton.qml
   ${GXDE_STYLE_QML_DIR}/impl/WheelScroller.qml
+  ${GXDE_STYLE_QML_DIR}/impl/WindowResizeArea.qml
 )
 
 # RectangularShadow was added to QtQuick.Effects in Qt 6.9, but Menu.qml uses
@@ -212,6 +222,7 @@ set_source_files_properties(
   ${GXDE_STYLE_QML_DIR}/impl/SlidingPages.qml
   ${GXDE_STYLE_QML_DIR}/impl/TitleBarButton.qml
   ${GXDE_STYLE_QML_DIR}/impl/ToolBarButton.qml
+  ${GXDE_STYLE_QML_DIR}/impl/WindowResizeArea.qml
   PROPERTIES QT_QML_INTERNAL_TYPE TRUE
 )
 

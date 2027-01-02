@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Palauta Oletukset</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Avaa kansio</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Virheellinen kansio</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Sinulla ei ole lupaa käyttää tätä kansiota</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

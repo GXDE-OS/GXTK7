@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Restaurar valores predeterminados</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Abrir carpeta</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Carpeta no válida</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>No tiene permiso para operar en esta carpeta</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

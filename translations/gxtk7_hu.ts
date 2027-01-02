@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Visszaállítás alaphelyzetbe</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation type="unfinished">Könyvtár megnyitása</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Érvénytelen könyvtár</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Nincs jogosultságod a mappa használatához</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

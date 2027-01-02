@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Restore Defaults</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Open folder</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Invalid folder</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>You don&apos;t have permission to operate this folder</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

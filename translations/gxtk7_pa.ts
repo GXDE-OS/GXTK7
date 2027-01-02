@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation type="unfinished">ਡਿਫਾਲਟ ਬਹਾਲ ਕਰੋ</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation type="unfinished">ਫੋਲਡਰ ਖੋਲ੍ਹੋ</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation type="unfinished">ਅਵੈਧ ਫੋਲਡਰ</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation type="unfinished">ਤੁਹਾਨੂੰ ਇਹ ਫੋਲਡਰ ਵਰਤਣ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

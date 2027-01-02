@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation type="unfinished">സ്ഥിരസ്ഥിതികൾ പുനഃസ്ഥാപിക്കുക</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation type="unfinished">ഫോൾഡർ തുറക്കുക</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation type="unfinished">അസാധുവായ ഫോൾഡർ</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation type="unfinished">ഈ ഫോൾഡർ ഉപയോഗിക്കാൻ നിങ്ങൾക്ക് അനുമതിയില്ല</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

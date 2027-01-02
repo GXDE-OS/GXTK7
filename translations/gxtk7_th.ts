@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>คืนค่าค่าเริ่มต้น</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation type="unfinished">เปิดโฟลเดอร์</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation type="unfinished">โฟลเดอร์ไม่ถูกต้อง</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation type="unfinished">คุณไม่มีสิทธิ์ดำเนินการกับโฟลเดอร์นี้</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

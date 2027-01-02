@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Obnovi privzeto</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Odpri mapo</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Neveljavna mapa</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Nimate dovoljenja za upravljanje te mape</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

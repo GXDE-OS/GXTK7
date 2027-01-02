@@ -409,79 +409,12 @@ ApplicationWindow {
       visible: priv.bordered && window.borderWidth > 0
     },
 
-    MouseArea {
-      id: resizeArea
-
-      function edgesAt(x, y) {
-        const left = frame.x
-        const top = frame.y
-        const right = frame.x + frame.width
-        const bottom = frame.y + frame.height
-        const corner = Math.max(window.windowRadius, window.resizeHandleSize)
-
-        let edges = 0
-        if (x < left)
-          edges |= Qt.LeftEdge
-        else if (x >= right)
-          edges |= Qt.RightEdge
-        if (y < top)
-          edges |= Qt.TopEdge
-        else if (y >= bottom)
-          edges |= Qt.BottomEdge
-
-        // Grab the corners a bit along the sides too.
-        if (edges === Qt.LeftEdge || edges === Qt.RightEdge) {
-          if (y < top + corner)
-            edges |= Qt.TopEdge
-          else if (y >= bottom - corner)
-            edges |= Qt.BottomEdge
-        } else if (edges === Qt.TopEdge || edges === Qt.BottomEdge) {
-          if (x < left + corner)
-            edges |= Qt.LeftEdge
-          else if (x >= right - corner)
-            edges |= Qt.RightEdge
-        }
-        return edges
-      }
-
-      function cursorFor(edges) {
-        switch (edges) {
-        case Qt.LeftEdge:
-        case Qt.RightEdge:
-          return Qt.SizeHorCursor
-        case Qt.TopEdge:
-        case Qt.BottomEdge:
-          return Qt.SizeVerCursor
-        case Qt.LeftEdge | Qt.TopEdge:
-        case Qt.RightEdge | Qt.BottomEdge:
-          return Qt.SizeFDiagCursor
-        case Qt.RightEdge | Qt.TopEdge:
-        case Qt.LeftEdge | Qt.BottomEdge:
-          return Qt.SizeBDiagCursor
-        }
-        return Qt.ArrowCursor
-      }
-
+    WindowResizeArea {
       anchors.fill: parent
       enabled: window.enableSystemResize && priv.decorated && priv.resizable
-      hoverEnabled: true
-      acceptedButtons: Qt.LeftButton
-
-      // Everything outside the frame belongs to this area, so the frame
-      // itself is left alone.  QWindowKit also resizes from the outermost
-      // pixels of the window, which lie in this area too.
-      containmentMask: QtObject {
-        function contains(point: point): bool {
-          return resizeArea.edgesAt(point.x, point.y) !== 0
-        }
-      }
-
-      onPositionChanged: mouse => cursorShape = cursorFor(edgesAt(mouse.x, mouse.y))
-      onPressed: mouse => {
-        const edges = edgesAt(mouse.x, mouse.y)
-        if (edges !== 0)
-          window.startSystemResize(edges)
-      }
+      targetWindow: window
+      frameRect: window.frameRect
+      cornerSize: Math.max(window.windowRadius, window.resizeHandleSize)
     }
   ]
 }

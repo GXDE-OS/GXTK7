@@ -45,8 +45,10 @@ import QtQuick.Controls.Gxde
 // of DTK: checkbox, lineedit, combobox (items as a list, whose index is the
 // value, or as {keys, values}, whose key is), spinbutton and slider (with
 // min and max), buttongroup, radiogroup and shortcut (a string, or a
-// [modifiers, key] list of numbers in strings).  Any other type takes its
-// component from delegates.
+// [modifiers, key] list of numbers in strings).  There is one more for the
+// path of a folder, selectableEdit, as the applications of DTK add
+// themselves: it checks the path, and has a button to choose it.  Any other
+// type takes its component from widgetFactory or delegates.
 //
 // Like DSettingsDialog, it is a dialog in a window of its own (see
 // GXAbstractDialog), which open() shows.  Dragging the strip at its top
@@ -70,6 +72,11 @@ GXAbstractDialog {
   // the option in the layout with its full key, and dialog, this dialog.  It
   // is placed after the name of the option, if it has one.
   property var delegates: ({})
+  // The same, by widgetFactory.registerWidget(type, component), as with
+  // DSettingsDialog.  The delegates go before it.
+  readonly property GXSettingsWidgetFactory widgetFactory: GXSettingsWidgetFactory {
+    onHandlersChanged: priv.rebuild()
+  }
 
   // The key of the group or subgroup shown at the top.
   readonly property string currentGroup: priv.currentKey
@@ -209,6 +216,14 @@ GXAbstractDialog {
       content.contentY = 0
     }
 
+    // Makes the editors again, with the values they have.  A model equal to
+    // the last one would change nothing.
+    function rebuild() {
+      const entries = priv.entries
+      priv.entries = []
+      priv.entries = entries
+    }
+
     // Values come back from QSettings as strings; give them the type of the
     // default.
     function coerce(value, fallback) {
@@ -284,8 +299,12 @@ GXAbstractDialog {
       currentKey = current["entry"].key
     }
 
+    function customEditor(type) {
+      return control.delegates[type] ?? control.widgetFactory.handlers[type] ?? null
+    }
+
     function editorFor(type) {
-      return control.delegates[type]
+      return customEditor(type)
           ?? {
                checkbox: checkBoxEditor,
                lineedit: lineEditEditor,
@@ -294,7 +313,8 @@ GXAbstractDialog {
                spinbutton: spinBoxEditor,
                buttongroup: buttonGroupEditor,
                radiogroup: radioGroupEditor,
-               slider: sliderEditor
+               slider: sliderEditor,
+               selectableEdit: folderEditor
              }[type]
           ?? unsupportedEditor
     }
@@ -391,7 +411,7 @@ GXAbstractDialog {
           readonly property string type: entry.option?.type ?? ""
           // Check boxes and radio groups take the whole row, as in DTK.
           readonly property bool fullRow: (type === "checkbox" || type === "radiogroup")
-                                          && !(type in control.delegates)
+                                          && !priv.customEditor(type)
 
           width: column.width
           height: {
@@ -517,6 +537,43 @@ GXAbstractDialog {
       height: 24
       text: String(dialog.value(option.key) ?? "")
       onEditingFinished: dialog.setValue(option.key, text)
+    }
+  }
+
+  Component {
+    id: folderEditor
+
+    GXFileChooserEdit {
+      id: folderEdit
+
+      required property var option
+      required property var dialog
+
+      // The field loses its binding once the user changes it.
+      function showValue() {
+        text = Qt.binding(() => String(dialog.value(option.key) ?? ""))
+      }
+
+      // Keeps a good path, and goes back to the default one from a bad one,
+      // as the movie player of GXDE does.
+      function store() {
+        if (validate(false)) {
+          dialog.setValue(option.key, text)
+        } else {
+          dialog.setValue(option.key, option.default ?? "")
+        }
+
+        showValue()
+      }
+
+      width: 240
+      height: 24
+      fileMode: GXFileChooserEdit.Directory
+      readOnly: false
+      maximumLength: 255
+      onEditingFinished: store()
+      onFileChosen: store()
+      Component.onCompleted: showValue()
     }
   }
 

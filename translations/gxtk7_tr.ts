@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Varsayılanları Geri Yükle</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Klasörü aç</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Geçersiz klasör</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Bu klasörde işlem yapma izniniz yok</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

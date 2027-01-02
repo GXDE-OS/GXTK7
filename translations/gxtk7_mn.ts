@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation type="unfinished">Анхны утгыг сэргээх</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation type="unfinished">Хавтас нээх</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Буруу хавтас</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Танд энэ хавтастай ажиллахад зөвшөөрөл байхгүй байна</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Standartları bərpa edin</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Qovluğu aç</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Səhv qovluq</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Siz bu qovluğa əməliyyat aparmaq icazəniz yoxdur</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

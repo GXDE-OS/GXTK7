@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Восстановить значения По-умолчанию</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Открыть папку</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Неверная папка</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>У вас нет разрешения на использование этой папки</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

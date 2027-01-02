@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Standardwerte wiederherstellen</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Ordner öffnen</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Ungültiger Ordner</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Sie haben keine Berechtigung diesen Ordner zu nutzen</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

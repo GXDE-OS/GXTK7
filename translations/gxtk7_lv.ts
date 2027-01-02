@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation type="unfinished">Atjaunot noklusējumus</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation type="unfinished">Atvērt mapi</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation type="unfinished">Nederīga mape</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation type="unfinished">Jums nav atļaujas darboties ar šo mapi</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>

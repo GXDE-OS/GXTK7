@@ -129,6 +129,18 @@
         <source>Restore Defaults</source>
         <translation>Restaurar Predefinições</translation>
     </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Abrir pasta</translation>
+    </message>
+    <message>
+        <source>Invalid folder</source>
+        <translation>Pasta inválida</translation>
+    </message>
+    <message>
+        <source>You don&apos;t have permission to operate this folder</source>
+        <translation>Não tem permissão para interagir com esta pasta</translation>
+    </message>
 </context>
 <context>
     <name>SettingsView</name>
