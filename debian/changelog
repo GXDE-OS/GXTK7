@@ -1,3 +1,9 @@
+gxtk7 (0.1.7-1) UNRELEASED; urgency=medium
+
+  * Ported missing DTK2 components for GXDE Movie.
+
+ -- CharOfString <root@charofstring.cc>  Sat, 02 Jan 2027 00:03:18 -0600
+
 gxtk7 (0.1.6-1) UNRELEASED; urgency=medium
 
   * Added wallpaper chooser styled tab bar.
